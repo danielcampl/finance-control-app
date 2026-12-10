@@ -80,6 +80,16 @@ export default function Painel() {
         .filter((t) => t.payment === "Crédito")
         .reduce((acc, cur) => acc + Number(cur.amount), 0);
 
+    const totalDebito = transactions
+        .filter((t) => t.payment === "Débito")
+        .reduce((acc, cur) => acc + Number(cur.amount), 0);
+
+    const totalPix = transactions
+        .filter((t) => t.payment === "Pix" && t.type === "saida")
+        .reduce((acc, cur) => acc + Number(cur.amount), 0);
+
+    const totalGastos = totalCredito + totalDebito + totalPix;
+
     return (
         <Card className="p-10 bg-[#463F3A] to-gray-300 w-full h-screen">
             <Header title={"Painel"} />
@@ -121,14 +131,32 @@ export default function Painel() {
                         </Card>
                     ))}
                 </div>
-                {/* Card fixo: Total de Crédito */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                    {/* Card fixo: Total de Crédito */}
                     <Card className="p-6 shadow-md bg-white">
                         <Typography variant="h6" className="mb-2">
                             Crédito Utilizado
                         </Typography>
                         <Typography className="text-red-600 text-xl font-bold">
                             R$ {totalCredito.toFixed(2)}
+                        </Typography>
+                    </Card>
+                    {/* Card fixo: Total de Débito */}
+                    <Card className="p-6 shadow-md bg-white">
+                        <Typography variant="h6" className="mb-2">
+                            Débito Utilizado
+                        </Typography>
+                        <Typography className="text-red-600 text-xl font-bold">
+                            R$ {totalDebito.toFixed(2)}
+                        </Typography>
+                    </Card>
+                    {/* Card fixo: Total de Gastos */}
+                    <Card className="p-6 shadow-md bg-white">
+                        <Typography variant="h6" className="mb-2">
+                            Total de Gastos no Mês
+                        </Typography>
+                        <Typography className="text-red-600 text-xl font-bold">
+                            R$ {totalGastos.toFixed(2)}
                         </Typography>
                     </Card>
                 </div>
