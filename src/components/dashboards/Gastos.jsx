@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useMatch } from "react-router-dom";
 import {
   Card,
   CardBody,
@@ -9,33 +9,30 @@ import Header from "components/Header";
 import GastosCards from "components/card/GastosCards";
 
 export default function Gastos() {
-  const location = useLocation();
+  const match = useMatch("/dashboard/gastos/:bankId");
+  const bankId = match?.params.bankId;
 
-  // lista dos bancos
-  const banks = [
-    // { name: "Xp Visa Infinite", path: "/dashboard/gastos/xpvisa", id: "xpvisa" },
-    { name: "Nubank", path: "/dashboard/gastos/nubank", id: "nubank" },
-    { name: "Inter", path: "/dashboard/gastos/inter", id: "inter" },
-    { name: "Amazon Bradescard", path: "/dashboard/gastos/amazon", id: "amazon" },
-    { name: "Itau", path: "/dashboard/gastos/itau", id: "itau" },
-    { name: "Mercado Pago", path: "/dashboard/gastos/mercadopago", id: "mercadopago" },
-    { name: "Santander", path: "/dashboard/gastos/santander", id: "santander" },
-    { name: "Picpay", path: "/dashboard/gastos/picpay", id: "picpay" },
-    { name: "C6", path: "/dashboard/gastos/c6", id: "c6" },
-    { name: "Pix", path: "/dashboard/gastos/pix", id: "pix" },
-  ];
+  // Mapa só para nomes de exibição; fallback usa o próprio id
+  const bankNames = {
+    nubank: "Nubank",
+    inter: "Inter",
+    amazon: "Amazon Bradescard",
+    itau: "Itau",
+    mercadopago: "Mercado Pago",
+    santander: "Santander",
+    picpay: "Picpay",
+    c6: "C6",
+    pix: "Pix",
+  };
 
-  // encontra o banco atual pelo path
-  const currentBank = banks.find((b) => location.pathname.includes(b.id));
+  const bankName = bankId ? bankNames[bankId] ?? bankId : null;
 
   return (
-    <Card className="min-h-screen w-full bg-gradient-to-r from-slate-600 to-gray-300 p-6 md:p-10 flex flex-col">
-      <Header title={`Gastos${currentBank ? " " + currentBank.name : ""}`} />
+    <Card className="min-h-screen w-full bg-[#463F3A] to-gray-300 p-6 md:p-10 flex flex-col">
+      <Header title={`Gastos${bankName ? " " + bankName : ""}`} />
 
-      <CardBody
-        className="w-full flex-1 flex flex-col gap-4 overflow-y-auto"
-      >
-        {!currentBank ? <GastosCards /> : <Outlet />}
+      <CardBody className="w-full flex-1 flex flex-col gap-4 overflow-y-auto">
+        {!bankId ? <GastosCards /> : <Outlet />}
       </CardBody>
 
       <Footer />

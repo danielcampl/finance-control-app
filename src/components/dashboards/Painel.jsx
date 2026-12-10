@@ -81,7 +81,7 @@ export default function Painel() {
         .reduce((acc, cur) => acc + Number(cur.amount), 0);
 
     return (
-        <Card className="p-10 bg-gradient-to-r from-slate-600 to-gray-300 w-full h-screen">
+        <Card className="p-10 bg-[#463F3A] to-gray-300 w-full h-screen">
             <Header title={"Painel"} />
             <CardBody className="w-full h-full overflow-y-auto flex flex-col gap-10">
                 <Typography className="!text-gray-100 text-[18px] font-normal">
@@ -90,7 +90,16 @@ export default function Painel() {
 
                 {/* Gráfico de barras */}
                 <div className="w-full max-w-4xl mx-auto">
-                    <Bar data={barData} />
+                    <Bar
+                        data={barData}
+                        options={{
+                            plugins: { legend: { labels: { color: "#ffffff" } } },
+                            scales: {
+                                x: { ticks: { color: "#ffffff" } },
+                                y: { ticks: { color: "#ffffff" } },
+                            },
+                        }}
+                    />
                 </div>
 
                 {/* Cards individuais */}
