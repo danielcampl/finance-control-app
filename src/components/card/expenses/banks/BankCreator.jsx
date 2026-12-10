@@ -31,7 +31,6 @@ export default function BankCreator({ banks }) {
     };
 
     const options = [
-        // { name: "XP Visa", label: "XP Visa" },
         { name: "Nubank", label: "Nubank" },
         { name: "Inter", label: "Inter" },
         { name: "Itau", label: "Itau" },

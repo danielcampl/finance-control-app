@@ -6,10 +6,7 @@ import Logout from "./Logout";
 import Login from "./Login";
 
 export default function Sidebar({ children }) {
-    // const [expanded, setExpanded] = useState(() => {
-    //     const saved = localStorage.getItem("sidebar-expanded");
-    //     return saved ? JSON.parse(saved) : false;
-    // });
+
     const [user, setUser] = useState(null);
     const location = useLocation();
 

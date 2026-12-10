@@ -49,7 +49,7 @@ export default function Ajuda() {
     };
 
     return (
-        <Card className="p-10 bg-gradient-to-r from-slate-600 to-gray-300 w-full h-screen">
+        <Card className="p-10 bg-[#463F3A] to-gray-300 w-full h-screen">
             <Header title={"Ajuda"} />
             <CardBody className="w-full h-full">
                 <section className="flex flex-col justify-center items-center w-full h-full">
@@ -57,11 +57,11 @@ export default function Ajuda() {
                         <Typography
                             variant="h5"
                             color="blue-gray"
-                            className="mb-4 !text-base lg:!text-2xl"
+                            className="mb-4 !text-white lg:!text-2xl"
                         >
-                            Ajuda
+                            AJUDA
                         </Typography>
-                        <Typography className="mb-10 text-sm font-normal md:!text-lg lg:mb-20 mx-auto max-w-4xl !text-gray-500">
+                        <Typography className="mb-10 text-sm font-normal md:!text-lg lg:mb-20 mx-auto max-w-4xl !text-white">
                             Iremos responder e arrumar quaisquer erros da página, estamos
                             implementando coisas novas e sempre atualizando o código para
                             facilitar a navegação do usuário. Basta preencher o formulário com

@@ -5,7 +5,7 @@ import {
 
 export default function Header({ title }) {
     return (
-        <CardHeader shadow={false} floated={false} className="flex items-center gap-2 bg-gradient-to-r from-slate-600 to-gray-300 w-full h-24">
+        <CardHeader shadow={false} floated={false} className="flex items-center gap-2 bg-[#463F3A] w-full h-24 p-10">
             <Typography
                 variant="h3"
                 className="mb-4 !text-lg lg:text-2xl font-sans text-[#cad4de] italic"

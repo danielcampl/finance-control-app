@@ -45,10 +45,10 @@ export default function Usuário() {
     }, []);
 
     return (
-        <Card className="p-10 bg-gradient-to-r from-slate-600 to-gray-300 w-full h-screen">
+        <Card className="p-10 bg-[#463F3A] to-gray-300 w-full h-screen">
             <Header title={'Usuário'} />
             <CardBody className="w-full h-full">
-                <Typography className="!text-gray-600 text-[18px] font-normal md:max-w-sm">
+                <Typography className="!text-white text-[18px] font-normal md:max-w-sm">
                     Informações do usuário
                 </Typography>
                 <div className='py-10 w-full h-full'>
@@ -57,7 +57,7 @@ export default function Usuário() {
                             ? <pre className='flex flex-col gap-4'>
                                 {/* {JSON.stringify(getUserData, null, 2)} */}
                                 <div className='w-full h-full'>
-                                    <Typography className="!text-gray-500 text-[16px] font-normal md:max-w-sm">
+                                    <Typography className="!text-white text-[16px] font-normal md:max-w-sm">
                                         Sua foto
                                     </Typography>
                                     <img
@@ -67,19 +67,19 @@ export default function Usuário() {
                                     />
                                 </div>
                                 <div>
-                                    <Typography className="!text-gray-500 text-[16px] font-normal md:max-w-sm">
+                                    <Typography className="!text-white text-[16px] font-normal md:max-w-sm">
                                         Seu nome
                                     </Typography>
                                     <span className='font-sans text-[18px]'>{getUserData.name}</span>
                                 </div>
                                 <div>
-                                    <Typography className="!text-gray-500 text-[16px] font-normal md:max-w-sm">
+                                    <Typography className="!text-white text-[16px] font-normal md:max-w-sm">
                                         Seu email
                                     </Typography>
                                     <span className='font-sans text-[18px]'>{getUserData.email}</span>
                                 </div>
                                 <div>
-                                    <Typography className="!text-gray-500 text-[16px] font-normal md:max-w-sm">
+                                    <Typography className="!text-white text-[16px] font-normal md:max-w-sm">
                                         Último login
                                     </Typography>
                                     <span className="font-sans text-[18px]">
