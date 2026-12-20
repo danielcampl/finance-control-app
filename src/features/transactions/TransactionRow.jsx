@@ -9,30 +9,30 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
   return (
     <tr className="border-b border-line">
       {/* Pagamento */}
-      <td className="py-3 break-all hidden md:block">{item.payment}</td>
+      <td className="py-3 break-all">{item.payment}</td>
 
       {/* Descrição */}
-      <td className="py-3 break-all text-xs md:text-base">{item.desc}</td>
+      <td className="py-3 break-all">{item.desc}</td>
 
       {/* Valor */}
-      <td className="py-3 break-all text-xs md:text-base">{item.amount}</td>
+      <td className="py-3 break-all">{item.amount}</td>
 
       {/* Parcelas */}
-      <td className="py-3 text-start text-xs md:text-base">{item.installments}</td>
+      <td className="py-3 text-start">{item.installments}</td>
 
       {/* Parcelas Pagas */}
-      <td className="py-3 text-start hidden md:block">{item.paid}</td>
+      <td className="py-3 text-start">{item.paid}</td>
 
       {/* Data */}
-      <td className="py-3 text-start text-xs md:text-base">
+      <td className="py-3 text-start">
         {new Date(item.date).toLocaleDateString("pt-BR")}
       </td>
 
       <td>
         {item.type === "saida" ? (
-          <IoArrowDownCircleOutline className="text-danger w-4 h-4 md:w-5 md:h-5" />
+          <IoArrowDownCircleOutline className="text-danger w-5 h-5" />
         ) : (
-          <IoArrowUpCircleOutline className="text-success w-4 h-4 md:w-5 md:h-5" />
+          <IoArrowUpCircleOutline className="text-success w-5 h-5" />
         )}
       </td>
 
@@ -41,7 +41,7 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
         <div className="flex justify-center gap-3">
           <IoTrashBinSharp
             onClick={() => onDelete(item.id)}
-            className="w-4 h-4 md:w-5 md:h-5 text-danger cursor-pointer hover:opacity-70 transition"
+            className="w-5 h-5 text-danger cursor-pointer hover:opacity-70 transition"
           />
           <FaEdit
             onClick={() =>
@@ -55,7 +55,7 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
                 date: item.date,
               })
             }
-            className="w-4 h-4 md:w-5 md:h-5 text-ink-muted cursor-pointer hover:text-accent transition"
+            className="w-5 h-5 text-ink-muted cursor-pointer hover:text-accent transition"
           />
         </div>
       </td>

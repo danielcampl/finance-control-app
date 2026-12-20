@@ -26,7 +26,7 @@ export default function Inicio() {
           <button
             type="button"
             onClick={() => navigate("/auth")}
-            className="btn-glow flex-1 h-11 font-semibold"
+            className="btn-glow sm:flex-1 h-11 font-semibold"
           >
             Entrar com Google
           </button>

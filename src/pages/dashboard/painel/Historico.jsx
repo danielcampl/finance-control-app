@@ -17,6 +17,31 @@ const installmentsLabel = (t) => {
     return `${t.paid ?? 1}/${total}`;
 };
 
+const formatDay = (date) => date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+
+// Valor com a seta de entrada ou saída
+const Amount = ({ transaction: t }) => (
+    <span className="flex items-center gap-1.5 whitespace-nowrap">
+        {t.type === "saida" ? (
+            <IoArrowDownCircleOutline className="text-danger shrink-0" />
+        ) : (
+            <IoArrowUpCircleOutline className="text-success shrink-0" />
+        )}
+        {formatBRL(t.amount)}
+    </span>
+);
+
+const StatusBadge = ({ settled }) => (
+    <span
+        className={`px-2 py-0.5 text-xs rounded-full border whitespace-nowrap ${settled
+            ? "bg-success/10 text-success border-success/30"
+            : "bg-warning/10 text-warning border-warning/30"
+            }`}
+    >
+        {settled ? "Quitado" : "Em aberto"}
+    </span>
+);
+
 export default function Historico() {
     const { transactions, loading } = useTransactions();
     const { bankNames } = useBanks();
@@ -75,9 +100,9 @@ export default function Historico() {
         <Card className="bg-transparent text-ink shadow-none rounded-none p-0 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-6">
             <CardBody className="w-full flex-1 p-0 flex flex-col gap-6">
                 {/* Seleção do mês */}
-                <div className="panel-glass p-6 flex flex-col gap-4">
+                <div className="panel-glass p-4 md:p-6 flex flex-col gap-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 w-full sm:w-auto">
                             <button
                                 type="button"
                                 onClick={() => shiftMonth(-1)}
@@ -86,7 +111,7 @@ export default function Historico() {
                             >
                                 <ChevronLeft size={18} />
                             </button>
-                            <h2 className="text-xl font-semibold text-ink min-w-[190px] text-center">
+                            <h2 className="flex-1 text-lg sm:text-xl font-semibold text-ink sm:min-w-[190px] text-center">
                                 {monthTitle(month)}
                             </h2>
                             <button
@@ -99,13 +124,13 @@ export default function Historico() {
                             </button>
                         </div>
 
-                        <label className="flex items-center gap-2 text-sm text-ink-muted">
+                        <label className="flex items-center gap-2 text-sm text-ink-muted w-full sm:w-auto whitespace-nowrap">
                             Ir para
                             <input
                                 type="month"
                                 value={monthInputValue}
                                 onChange={handleMonthInput}
-                                className="field h-9 px-3"
+                                className="field h-10 sm:h-9 px-3 flex-1 min-w-0"
                             />
                         </label>
                         {monthsWithData.length > 0 && (
@@ -150,23 +175,43 @@ export default function Historico() {
                     )}
 
                     {/* Lançamentos do mês */}
-                    <div className="panel-glass p-4 md:p-6 text-ink">
+                    <div className="panel-glass px-4 py-1 lg:p-6 text-ink">
                         {loading ? (
-                            <p className="text-ink-muted">Carregando...</p>
+                            <p className="py-3 lg:py-0 text-ink-muted">Carregando...</p>
                         ) : items.length === 0 ? (
-                            <p className="text-ink-muted">
+                            <p className="py-3 lg:py-0 text-ink-muted">
                                 Nenhum lançamento em {monthTitle(month).toLowerCase()}.
                             </p>
                         ) : (
-                            <div className="overflow-x-auto">
+                            <>
+                            {/* Telas pequenas: lista */}
+                            <ul className="lg:hidden">
+                                {visibleItems.map((t) => (
+                                    <li key={t.id} className="py-3 flex items-start justify-between gap-3 border-b border-line last:border-b-0">
+                                        <div className="min-w-0">
+                                            <p className="font-medium break-words">{t.desc}</p>
+                                            <p className="text-xs text-ink-muted">
+                                                {formatDay(t._date)} · {bankNames[t.bankId] ?? t.bankId ?? "—"} · {t.payment || "—"} · {installmentsLabel(t)}
+                                            </p>
+                                        </div>
+                                        <div className="shrink-0 flex flex-col items-end gap-1">
+                                            <Amount transaction={t} />
+                                            <StatusBadge settled={t.settled} />
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            {/* Telas grandes: tabela */}
+                            <div className="hidden lg:block overflow-x-auto">
                                 <table className="w-full border-collapse text-left text-sm md:text-base">
                                     <thead className="text-ink-muted">
                                         <tr>
                                             <th className="pb-3 border-b border-line font-medium">Data</th>
                                             <th className="pb-3 border-b border-line font-medium">Banco</th>
                                             <th className="pb-3 border-b border-line font-medium">Descrição</th>
-                                            <th className="pb-3 border-b border-line font-medium hidden md:table-cell">Pagamento</th>
-                                            <th className="pb-3 border-b border-line font-medium hidden md:table-cell">Parcelas</th>
+                                            <th className="pb-3 border-b border-line font-medium">Pagamento</th>
+                                            <th className="pb-3 border-b border-line font-medium">Parcelas</th>
                                             <th className="pb-3 border-b border-line font-medium">Valor</th>
                                             <th className="pb-3 border-b border-line font-medium">Status</th>
                                         </tr>
@@ -175,40 +220,26 @@ export default function Historico() {
                                         {visibleItems.map((t) => (
                                             <tr key={t.id} className="border-b border-line last:border-b-0">
                                                 <td className="py-3 pr-3 whitespace-nowrap">
-                                                    {t._date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                                                    {formatDay(t._date)}
                                                 </td>
                                                 <td className="py-3 pr-3 whitespace-nowrap">
                                                     {bankNames[t.bankId] ?? t.bankId ?? "—"}
                                                 </td>
                                                 <td className="py-3 pr-3 break-words">{t.desc}</td>
-                                                <td className="py-3 pr-3 hidden md:table-cell">{t.payment || "—"}</td>
-                                                <td className="py-3 pr-3 hidden md:table-cell">{installmentsLabel(t)}</td>
+                                                <td className="py-3 pr-3">{t.payment || "—"}</td>
+                                                <td className="py-3 pr-3">{installmentsLabel(t)}</td>
                                                 <td className="py-3 pr-3 whitespace-nowrap">
-                                                    <span className="flex items-center gap-1.5">
-                                                        {t.type === "saida" ? (
-                                                            <IoArrowDownCircleOutline className="text-danger shrink-0" />
-                                                        ) : (
-                                                            <IoArrowUpCircleOutline className="text-success shrink-0" />
-                                                        )}
-                                                        {formatBRL(t.amount)}
-                                                    </span>
+                                                    <Amount transaction={t} />
                                                 </td>
                                                 <td className="py-3">
-                                                    {t.settled ? (
-                                                        <span className="px-2 py-0.5 text-xs rounded-full bg-success/10 text-success border border-success/30">
-                                                            Quitado
-                                                        </span>
-                                                    ) : (
-                                                        <span className="px-2 py-0.5 text-xs rounded-full bg-warning/10 text-warning border border-warning/30">
-                                                            Em aberto
-                                                        </span>
-                                                    )}
+                                                    <StatusBadge settled={t.settled} />
                                                 </td>
                                             </tr>
                                         ))}
                                     </tbody>
                                 </table>
                             </div>
+                            </>
                         )}
                     </div>
 

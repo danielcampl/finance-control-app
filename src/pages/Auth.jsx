@@ -32,8 +32,8 @@ export default function Auth() {
     };
 
     return (
-        <section className="px-8">
-            <div className="container mx-auto h-screen grid place-items-center">
+        <section className="px-4 sm:px-8">
+            <div className="container mx-auto min-h-screen py-4 grid place-items-center">
                 <Card
                     shadow={false}
                     className="md:px-24 md:py-14 py-8 card-glow"
