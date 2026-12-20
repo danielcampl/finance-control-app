@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  top: 0;
+  box-sizing: border-box;
+}
+body {
+  @apply bg-canvas text-ink;
+}
+
+:root {
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Temas ----------
+   --c-*: cores em "R G B", usadas pelo Tailwind (tailwind.config.js), pelo
+   react-select e pelos gráficos (styles/theme.js). As demais variáveis
+   definem o acabamento de cards e botões. */
+
+/* Escuro (padrão) */
+:root {
+  color-scheme: dark;
+
+  --c-canvas: 11 11 13;
+  --c-surface: 22 22 24;
+  --c-surface-raised: 31 31 34;
+  --c-line: 42 42 46;
+  --c-ink: 244 244 245;
+  --c-ink-muted: 161 161 170;
+  --c-ink-subtle: 113 113 122;
+  --c-accent: 242 84 27;
+  --c-accent-hover: 217 68 15;
+  --c-highlight: 244 114 182;
+  --c-success: 34 197 94;
+  --c-danger: 239 68 68;
+  --c-warning: 234 179 8;
+  --c-field-text: 255 255 255;
+  --c-field-placeholder: 212 212 216;
+  --c-field-line: 42 42 46;
+
+  --light-1: rgba(255, 255, 255, 0.09);
+  --light-2: rgba(242, 84, 27, 0.1);
+  --light-3: rgba(120, 130, 160, 0.09);
+
+  --card-bg: #141417;
+  --card-bg-hover: #19191C;
+  --card-image:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.045) 48%, transparent 58%),
+    linear-gradient(145deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 30%,
+      rgba(255, 255, 255, 0.02) 65%,
+      rgba(255, 255, 255, 0.05) 100%);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-top: rgba(255, 255, 255, 0.2);
+  --card-border-left: rgba(255, 255, 255, 0.12);
+  --card-border-hover: rgba(255, 255, 255, 0.12);
+  --card-border-top-hover: rgba(255, 255, 255, 0.28);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 12px 32px -14px rgba(0, 0, 0, 0.9);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 14px 40px -12px rgba(0, 0, 0, 0.95),
+    0 0 24px -8px rgba(255, 255, 255, 0.08);
+  --card-glow-surface: rgba(255, 255, 255, 0.07);
+  --card-glow-edge: rgba(255, 255, 255, 0.45);
+
+  --btn-bg: #1E1E22;
+  --btn-bg-hover: #27272B;
+  --btn-image: linear-gradient(160deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.02) 100%);
+  --btn-border: rgba(255, 255, 255, 0.08);
+  --btn-border-top: rgba(255, 255, 255, 0.2);
+  --btn-border-top-hover: rgba(255, 255, 255, 0.3);
+  --btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 14px -6px rgba(0, 0, 0, 0.8);
+  --btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 20px -8px rgba(255, 255, 255, 0.1);
+
+  --danger-btn-text: #FCA5A5;
+  --danger-btn-bg: #221113;
+}
+
+/* Claro */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --c-canvas: 238 238 241;
+  --c-surface: 255 255 255;
+  --c-surface-raised: 246 246 248;
+  --c-line: 226 226 231;
+  --c-ink: 24 24 27;
+  --c-ink-muted: 82 82 91;
+  --c-ink-subtle: 108 108 117;
+  --c-accent: 217 68 15;
+  --c-accent-hover: 185 56 11;
+  --c-highlight: 219 39 119;
+  --c-success: 21 128 61;
+  --c-danger: 220 38 38;
+  --c-warning: 161 98 7;
+  --c-field-text: 24 24 27;
+  --c-field-placeholder: 98 98 107;
+  --c-field-line: 205 205 212;
+
+  --light-1: rgba(255, 255, 255, 0.9);
+  --light-2: rgba(242, 84, 27, 0.1);
+  --light-3: rgba(120, 130, 160, 0.14);
+
+  --card-bg: #FFFFFF;
+  --card-bg-hover: #FFFFFF;
+  --card-image: linear-gradient(145deg, rgba(24, 24, 27, 0) 0%, rgba(24, 24, 27, 0.025) 100%);
+  --card-border: rgba(24, 24, 27, 0.1);
+  --card-border-top: rgba(24, 24, 27, 0.07);
+  --card-border-left: rgba(24, 24, 27, 0.08);
+  --card-border-hover: rgba(24, 24, 27, 0.14);
+  --card-border-top-hover: rgba(24, 24, 27, 0.1);
+  --card-shadow: 0 12px 28px -18px rgba(24, 24, 27, 0.3);
+  --card-shadow-hover: 0 16px 36px -16px rgba(24, 24, 27, 0.38);
+  --card-glow-surface: rgba(242, 84, 27, 0.07);
+  --card-glow-edge: rgba(242, 84, 27, 0.5);
+
+  --btn-bg: #FFFFFF;
+  --btn-bg-hover: #F4F4F6;
+  --btn-image: linear-gradient(160deg, rgba(24, 24, 27, 0) 0%, rgba(24, 24, 27, 0.04) 100%);
+  --btn-border: rgba(24, 24, 27, 0.16);
+  --btn-border-top: rgba(24, 24, 27, 0.12);
+  --btn-border-top-hover: rgba(24, 24, 27, 0.2);
+  --btn-shadow: 0 3px 8px -5px rgba(24, 24, 27, 0.3);
+  --btn-shadow-hover: 0 5px 12px -6px rgba(24, 24, 27, 0.35);
+
+  --danger-btn-text: #B91C1C;
+  --danger-btn-bg: #FEF2F2;
+}
+
+/* Ligada por um instante ao trocar o tema (features/theme/useTheme.js) */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Luzes do fundo dinâmico, movidas por components/ui/DynamicBackground.jsx */
+.bg-light {
+  position: absolute;
+  width: max(70vw, 600px);
+  height: max(70vw, 600px);
+  border-radius: 50%;
+  will-change: transform;
+}
+.bg-light-silver {
+  top: -25%;
+  left: -15%;
+  background: radial-gradient(circle, var(--light-1), transparent 65%);
+}
+.bg-light-orange {
+  top: 35%;
+  right: -25%;
+  background: radial-gradient(circle, var(--light-2), transparent 65%);
+}
+.bg-light-graphite {
+  top: 45%;
+  left: 5%;
+  background: radial-gradient(circle, var(--light-3), transparent 65%);
+}
+
+/* Efeitos de luz dos cards e botões. Ficam fora de @layer para ter
+   prioridade sobre as classes utilitárias do Tailwind. */
+
+/* Card metálico sólido (não deixa o fundo dinâmico atravessar): degradê diagonal, reflexo e aresta clara no topo.
+   .panel-glass usa o mesmo visual, sem o hover (sidebar, cabeçalho, painéis). */
+.card-glow,
+.panel-glass {
+  background-color: var(--card-bg);
+  background-image: var(--card-image);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  border-left-color: var(--card-border-left);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  isolation: isolate;
+  transition:
+    border-color 0.5s var(--ease-soft),
+    box-shadow 0.5s var(--ease-soft),
+    background-color 0.5s var(--ease-soft),
+    transform 0.5s var(--ease-soft);
+}
+.card-glow:hover {
+  transform: translateY(-3px);
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  border-top-color: var(--card-border-top-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Luz que segue o mouse (posição em --mx/--my, definida em styles/glow.js) */
+.card-glow::before,
+.card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-soft);
+}
+/* brilho suave na superfície */
+.card-glow::before {
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    var(--card-glow-surface),
+    transparent 45%
+  );
+}
+/* borda que acende perto do cursor */
+.card-glow::after {
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    var(--card-glow-edge),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.card-glow:hover::before,
+.card-glow:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-glow,
+  .card-glow::before,
+  .card-glow::after {
+    transition: none;
+  }
+  .card-glow:hover {
+    transform: none;
+  }
+}
+
+/* Cantos arredondados do layout flutuante */
+.card-glow,
+.panel-glass {
+  border-radius: 1rem;
+}
+.btn-glow,
+.btn-glass,
+.btn-glow-danger {
+  border-radius: 0.75rem;
+}
+
+/* Campos de formulário (input, textarea): fundo, borda e texto do tema.
+   Mesmas cores do selectTheme em styles/theme.js, usado no react-select. */
+.field {
+  color: rgb(var(--c-field-text));
+  background-color: rgb(var(--c-surface-raised));
+  border: 1px solid rgb(var(--c-field-line));
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field::placeholder { color: rgb(var(--c-field-placeholder)); opacity: 1; }
+.field:hover { border-color: rgb(var(--c-ink-subtle)); }
+.field:focus {
+  outline: none;
+  border-color: rgb(var(--c-accent));
+}
+
+/* Botão principal: laranja com reflexo e halo */
+.btn-glow {
+  color: #fff;
+  background-color: #F2541B;
+  background-image: linear-gradient(180deg, #F86B36 0%, #E2470F 100%);
+  border: 1px solid rgba(255, 150, 110, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 20px -6px rgba(242, 84, 27, 0.65);
+  transition: box-shadow 0.25s, filter 0.25s, transform 0.1s;
+}
+.btn-glow:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(242, 84, 27, 0.35),
+    0 8px 28px -4px rgba(242, 84, 27, 0.8);
+}
+.btn-glow:active { transform: translateY(1px); }
+
+/* Botão secundário / item ativo: metal escovado */
+.btn-glass {
+  color: rgb(var(--c-ink));
+  background-color: var(--btn-bg);
+  background-image: var(--btn-image);
+  border: 1px solid var(--btn-border);
+  border-top-color: var(--btn-border-top);
+  box-shadow: var(--btn-shadow);
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+.btn-glass:hover {
+  background-color: var(--btn-bg-hover);
+  border-top-color: var(--btn-border-top-hover);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+/* Item ativo da sidebar: fundo laranja suave, borda e ícone em destaque */
+.nav-active {
+  color: rgb(var(--c-ink));
+  background-color: rgba(242, 84, 27, 0.14);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 60%);
+  border: 1px solid rgba(242, 84, 27, 0.4);
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 18px -8px rgba(242, 84, 27, 0.5);
+}
+.nav-active svg {
+  color: rgb(var(--c-accent));
+}
+
+/* Botão de perigo: vermelho escuro com halo */
+.btn-glow-danger {
+  color: var(--danger-btn-text);
+  background-color: var(--danger-btn-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 20px -8px rgba(239, 68, 68, 0.45);
+  transition: all 0.25s;
+}
+.btn-glow-danger:hover {
+  color: #fff;
+  background-color: #EF4444;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 28px -4px rgba(239, 68, 68, 0.7);
+}
