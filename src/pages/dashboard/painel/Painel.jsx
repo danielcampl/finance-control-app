@@ -17,6 +17,9 @@ import {
     HandCoins,
 } from "lucide-react";
 
+// 1 coluna no celular, 2 no tablet e 3 quando os valores cabem
+const CARD_GRID = "grid grid-cols-1 md:grid-cols-2 min-[1340px]:grid-cols-3 gap-3 md:gap-6";
+
 const sumBy = (list, predicate) =>
     list.filter(predicate).reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
 
@@ -43,12 +46,12 @@ export default function Painel() {
     const totalGastos = totalCredito + totalDebito + totalPix;
 
     return (
-        <Card className="bg-transparent text-ink shadow-none rounded-none px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-6">
+        <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4 md:gap-6">
             <Header />
-            <CardBody className="w-full flex-1 p-0 flex flex-col gap-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4 md:gap-6">
+                <div className={CARD_GRID}>
                     {/* Card fixo: Crédito Utilizado */}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-danger/20 flex items-center justify-center">
                             <CreditCard size={22} className="text-danger" />
                         </div>
@@ -58,7 +61,7 @@ export default function Painel() {
                         </div>
                     </div>
                     {/* Card fixo: Débito Utilizado */}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-danger/20 flex items-center justify-center">
                             <CreditCard size={22} className="text-danger" />
                         </div>
@@ -68,7 +71,7 @@ export default function Painel() {
                         </div>
                     </div>
                     {/* Card fixo: Total de Gastos */}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-danger/20 flex items-center justify-center">
                             <DollarSign size={22} className="text-danger" />
                         </div>
@@ -78,7 +81,7 @@ export default function Painel() {
                         </div>
                     </div>
                     {/* Card fixo: Total de Investimentos*/}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-success/20 flex items-center justify-center">
                             <ChartNoAxesColumnIncreasing size={22} className="text-success" />
                         </div>
@@ -88,7 +91,7 @@ export default function Painel() {
                         </div>
                     </div>
                     {/* Card fixo: Total de Reservas */}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-success/20 flex items-center justify-center">
                             <Wallet size={22} className="text-success" />
                         </div>
@@ -98,7 +101,7 @@ export default function Painel() {
                         </div>
                     </div>
                     {/* Card fixo: Total de Dividendos */}
-                    <div className="card-glow overflow-hidden p-6 flex items-center gap-4 text-ink">
+                    <div className="card-glow overflow-hidden p-4 md:p-6 flex items-center gap-4 text-ink">
                         <div className="w-12 h-12 shrink-0 rounded-full bg-success/20 flex items-center justify-center">
                             <HandCoins size={22} className="text-success" />
                         </div>
@@ -111,14 +114,14 @@ export default function Painel() {
 
                 <IncomeExpenseDonut transactions={transactions} />
 
-                <Typography className="!text-ink-muted text-[24px] font-bold">
+                <Typography className="!text-ink-muted text-xl md:text-2xl font-bold">
                     Resumo de Gastos
                 </Typography>
 
                 {/* Cards individuais */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className={CARD_GRID}>
                     {Object.entries(summaryByBank).map(([bankId, values]) => (
-                        <Card key={bankId} className="p-6 card-glow text-ink">
+                        <Card key={bankId} className="p-4 md:p-6 card-glow text-ink">
                             <Typography variant="h6" className="mb-2">
                                 {(bankNames[bankId] ?? bankId).toUpperCase()}
                             </Typography>

@@ -17,7 +17,7 @@ export default function Gastos() {
   // const bankName = bankId ? bankNames[bankId] ?? bankId : null;
 
   return (
-    <Card className="bg-transparent text-ink shadow-none rounded-none px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-6">
+    <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4 md:gap-6">
       <Header />
       {/* <Header title={`Gastos${bankName ? " " + bankName : ""}`} /> */}
 

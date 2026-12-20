@@ -8,14 +8,14 @@ export default function BankList() {
   const { banks } = useBanks();
 
   return (
-    <div className="flex flex-col gap-8 w-full">
+    <div className="flex flex-col gap-4 md:gap-8 w-full">
       <BankCreator banks={banks} />
 
-      <div className="flex gap-6 flex-wrap items-center justify-center">
+      <div className="flex gap-4 md:gap-6 flex-wrap items-center justify-center">
         {banks.map((bank) => (
           <div
             key={bank.id}
-            className="relative card-glow rounded-md cursor-pointer w-[220px] h-[140px] md:w-[340px] md:h-[200px] flex items-center justify-center text-white font-semibold"
+            className="relative card-glow rounded-md cursor-pointer w-full h-[190px] sm:w-[220px] sm:h-[140px] md:w-[340px] md:h-[200px] flex items-center justify-center text-white font-semibold"
             style={{
               backgroundImage: `url(${bank.src})`,
               backgroundSize: "cover",

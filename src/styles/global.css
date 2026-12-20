@@ -195,12 +195,15 @@ body {
     background-color 0.5s var(--ease-soft),
     transform 0.5s var(--ease-soft);
 }
-.card-glow:hover {
-  transform: translateY(-3px);
-  background-color: var(--card-bg-hover);
-  border-color: var(--card-border-hover);
-  border-top-color: var(--card-border-top-hover);
-  box-shadow: var(--card-shadow-hover);
+/* Só com mouse: no toque, o hover ficaria "preso" depois de tocar no card */
+@media (hover: hover) {
+  .card-glow:hover {
+    transform: translateY(-3px);
+    background-color: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    border-top-color: var(--card-border-top-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
 }
 
 /* Luz que segue o mouse (posição em --mx/--my, definida em styles/glow.js) */
@@ -235,9 +238,11 @@ body {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.card-glow:hover::before,
-.card-glow:hover::after {
-  opacity: 1;
+@media (hover: hover) {
+  .card-glow:hover::before,
+  .card-glow:hover::after {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -276,6 +281,14 @@ body {
 .field:focus {
   outline: none;
   border-color: rgb(var(--c-accent));
+}
+
+/* Celular: com menos de 16px o iPhone dá zoom na página ao tocar no campo */
+@media (max-width: 767px) {
+  .field,
+  select.btn-glass {
+    font-size: 1rem;
+  }
 }
 
 /* Botão principal: laranja com reflexo e halo */

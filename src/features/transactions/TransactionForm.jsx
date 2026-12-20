@@ -90,8 +90,8 @@ export default function TransactionForm({ bankId, children }) {
   return (
     <div className="w-full flex flex-col gap-6">
       {/* Linha 1: 5 colunas iguais (2 em telas médias, 1 no celular) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 w-full">
-        <div className="flex flex-col sm:col-span-2 lg:col-span-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 w-full">
+        <div className="flex flex-col sm:col-span-2 xl:col-span-1">
           <span className="text-sm text-ink-muted">Forma de Pagamento</span>
           <Select
             theme={selectTheme}
@@ -146,9 +146,10 @@ export default function TransactionForm({ bankId, children }) {
         </div>
       </div>
 
-      {/* Linha 2: a descrição (flex-1) ocupa o espaço que sobra */}
-      <div className="flex flex-col lg:flex-row w-full gap-4 lg:items-end">
-        <div className="flex flex-col flex-1">
+      {/* Linha 2: a descrição (flex-1) ocupa o espaço que sobra; os botões
+          descem para outra linha quando não cabem */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap w-full gap-4 sm:items-end">
+        <div className="flex flex-col flex-1 sm:basis-60">
           <span className="text-sm text-ink-muted">Descrição</span>
           <input
             value={desc}
@@ -158,7 +159,7 @@ export default function TransactionForm({ bankId, children }) {
             required
           />
         </div>
-        <div className="flex flex-col w-full lg:w-40">
+        <div className="flex flex-col w-full sm:w-40">
           <span className="text-sm text-ink-muted">Data</span>
           <DatePicker
             selected={selectedDate}

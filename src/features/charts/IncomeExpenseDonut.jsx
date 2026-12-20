@@ -76,7 +76,7 @@ export default function IncomeExpenseDonut({ transactions }) {
     };
 
     return (
-        <div className="panel-glass w-full p-6 flex flex-col gap-6">
+        <div className="panel-glass w-full p-4 md:p-6 flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-semibold text-ink">Entradas e saídas</h2>
@@ -98,7 +98,7 @@ export default function IncomeExpenseDonut({ transactions }) {
                 </select>
             </div>
 
-            <div className="flex flex-col md:flex-row items-center gap-8">
+            <div className="flex flex-col lg:flex-row items-center gap-4 lg:gap-8">
                 {/* Rosca com o saldo no centro */}
                 <div className="relative w-56 h-56 shrink-0">
                     <Doughnut data={data} options={options} />
@@ -115,14 +115,14 @@ export default function IncomeExpenseDonut({ transactions }) {
                     {SLICES.map((s) => (
                         <li
                             key={s.key}
-                            className="flex items-center gap-3 py-3 border-b border-line last:border-b-0"
+                            className="flex items-center gap-2 sm:gap-3 py-3 text-sm sm:text-base border-b border-line last:border-b-0"
                         >
                             <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: colors[s.color] }} />
                             <span className="flex-1 text-ink">{s.label}</span>
-                            <span className="w-16 text-right text-ink-muted">
+                            <span className="w-12 sm:w-16 text-right text-ink-muted">
                                 {hasData ? formatPercent(totals[s.key] / movement) : "—"}
                             </span>
-                            <span className="w-32 text-right font-medium text-ink">{formatBRL(totals[s.key])}</span>
+                            <span className="w-24 sm:w-32 text-right font-medium text-ink">{formatBRL(totals[s.key])}</span>
                         </li>
                     ))}
                     {!hasData && (

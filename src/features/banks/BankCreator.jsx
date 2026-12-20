@@ -33,6 +33,7 @@ export default function BankCreator() {
             {/* Select para criar um banco já existente na base de dados */}
             <div className="flex gap-2">
                 <Select
+                    className="flex-1 min-w-0 md:max-w-xs"
                     placeholder="Nome do banco"
                     theme={selectTheme}
                     options={options}
