@@ -1,7 +1,6 @@
 import { useId } from "react";
 
-// Logo Vault finance: "V" cuja perna direita sobe como seta de crescimento.
-// O favicon (public/favicon.svg) usa o mesmo símbolo em versão "selo".
+// logo criada a partir da IA
 export function LogoMark({ size = 32, className = "" }) {
     const gradientId = useId();
 
@@ -33,7 +32,6 @@ export function LogoMark({ size = 32, className = "" }) {
     );
 }
 
-// Selo: o mesmo símbolo em escuro dentro de um quadrado laranja (igual ao favicon)
 export function LogoBadge({ size = 48, className = "" }) {
     const gradientId = useId();
 

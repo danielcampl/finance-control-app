@@ -18,7 +18,6 @@ import { PERIODS, buildBuckets } from "features/charts/buildBuckets";
 
 ChartJS.register(Tooltip, Legend, CategoryScale, LinearScale, LineElement, PointElement, Filler);
 
-// Degradê vertical da cor da linha até transparente (área abaixo da linha)
 const areaGradient = (color) => (context) => {
     const { ctx, chartArea } = context.chart;
     if (!chartArea) return "transparent";
@@ -82,12 +81,10 @@ const buildOptions = (colors) => ({
     },
 });
 
-// Gráfico de linhas de entradas e saídas com seletor de período
 export default function IncomeExpenseChart({ transactions }) {
     const { theme } = useTheme();
     const colors = getColors();
 
-    // Período selecionado no gráfico
     const [periodId, setPeriodId] = useState("3m");
     const period = PERIODS.find((p) => p.id === periodId);
 
@@ -108,7 +105,6 @@ export default function IncomeExpenseChart({ transactions }) {
                 },
             },
         };
-        // theme: refaz as cores ao trocar o tema
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [buckets, theme]);
 
@@ -151,7 +147,6 @@ export default function IncomeExpenseChart({ transactions }) {
                     </div>
                 </div>
 
-                {/* Seletor de período */}
                 <div
                     role="tablist"
                     aria-label="Período do gráfico"

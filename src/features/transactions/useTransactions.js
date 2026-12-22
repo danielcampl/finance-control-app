@@ -3,9 +3,6 @@ import { onSnapshot, query, where } from "firebase/firestore";
 import { useAuth } from "features/auth/useAuth";
 import { transactionsCollection } from "features/transactions/transactionsService";
 
-// Lançamentos do usuário em tempo real.
-//   bankId:   filtra por banco (opcional)
-//   onlyOpen: esconde os já quitados (fatura em aberto)
 export function useTransactions({ bankId, onlyOpen = false } = {}) {
     const { user, loading: authLoading } = useAuth();
     const [transactions, setTransactions] = useState([]);

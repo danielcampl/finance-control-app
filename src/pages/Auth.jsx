@@ -16,7 +16,6 @@ export default function Auth() {
     const isSignup = useLocation().state?.mode === "signup";
     const { user, loading } = useAuth();
 
-    // Logado: vai para o painel. Deslogado: garante sessão persistente.
     useEffect(() => {
         if (loading) return;
         if (user) navigate("/dashboard/painel");

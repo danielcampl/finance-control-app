@@ -19,7 +19,6 @@ const installmentsLabel = (t) => {
 
 const formatDay = (date) => date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
-// Valor com a seta de entrada ou saída
 const Amount = ({ transaction: t }) => (
     <span className="flex items-center gap-1.5 whitespace-nowrap">
         {t.type === "saida" ? (
@@ -51,7 +50,6 @@ export default function Historico() {
     const [limit, setLimit] = useState(PAGE_SIZES[0]);
     const [page, setPage] = useState(1);
 
-    // Lançamentos com data válida
     const dated = useMemo(
         () =>
             transactions
@@ -60,14 +58,12 @@ export default function Historico() {
         [transactions]
     );
 
-    // Meses que têm algum lançamento (mais recente primeiro)
     const monthsWithData = useMemo(() => {
         const keys = new Map();
         dated.forEach((t) => keys.set(monthKey(t._date), firstOfMonth(t._date)));
         return [...keys.values()].sort((a, b) => b - a);
     }, [dated]);
 
-    // Lançamentos do mês selecionado (mais recente primeiro)
     const items = useMemo(
         () =>
             dated
@@ -76,12 +72,10 @@ export default function Historico() {
         [dated, month]
     );
 
-    // Trocar o mês ou a quantidade por página volta para a primeira página
     useEffect(() => {
         setPage(1);
     }, [month, limit]);
 
-    // Math.min evita uma página vazia quando a lista diminui
     const totalPages = Math.max(1, Math.ceil(items.length / limit));
     const currentPage = Math.min(page, totalPages);
     const start = (currentPage - 1) * limit;
@@ -99,7 +93,6 @@ export default function Historico() {
     return (
         <Card className="bg-transparent text-ink shadow-none rounded-none p-0 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-6">
             <CardBody className="w-full flex-1 p-0 flex flex-col gap-6">
-                {/* Seleção do mês */}
                 <div className="panel-glass p-4 md:p-6 flex flex-col gap-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -174,7 +167,6 @@ export default function Historico() {
                         </div>
                     )}
 
-                    {/* Lançamentos do mês */}
                     <div className="panel-glass px-4 py-1 lg:p-6 text-ink">
                         {loading ? (
                             <p className="py-3 lg:py-0 text-ink-muted">Carregando...</p>
@@ -184,7 +176,6 @@ export default function Historico() {
                             </p>
                         ) : (
                             <>
-                            {/* Telas pequenas: lista */}
                             <ul className="lg:hidden">
                                 {visibleItems.map((t) => (
                                     <li key={t.id} className="py-3 flex items-start justify-between gap-3 border-b border-line last:border-b-0">
@@ -202,7 +193,6 @@ export default function Historico() {
                                 ))}
                             </ul>
 
-                            {/* Telas grandes: tabela */}
                             <div className="hidden lg:block overflow-x-auto">
                                 <table className="w-full border-collapse text-left text-sm md:text-base">
                                     <thead className="text-ink-muted">
@@ -243,7 +233,6 @@ export default function Historico() {
                         )}
                     </div>
 
-                    {/* Navegação entre páginas */}
                     {!loading && totalPages > 1 && (
                         <div className="flex items-center justify-center gap-4 pt-4 border-t border-line text-sm text-ink-muted">
                             <button

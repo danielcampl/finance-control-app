@@ -1,5 +1,3 @@
-// Atualiza a posição do mouse (--mx / --my) no card sob o cursor,
-// usada pela luz de hover da classe .card-glow (ver styles/global.css).
 document.addEventListener(
   "pointermove",
   (e) => {

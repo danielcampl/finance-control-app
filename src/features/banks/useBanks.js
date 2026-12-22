@@ -3,8 +3,6 @@ import { onSnapshot } from "firebase/firestore";
 import { useAuth } from "features/auth/useAuth";
 import { PIX_BANK, banksCollection } from "features/banks/banksService";
 
-// Bancos do usuário em tempo real (o Pix sempre aparece primeiro)
-// e um mapa id → nome para exibição.
 export function useBanks() {
     const { user, loading: authLoading } = useAuth();
     const [banks, setBanks] = useState([PIX_BANK]);

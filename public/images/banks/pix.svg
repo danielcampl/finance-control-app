@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <mask id="pix-gaps">
+    <rect width="512" height="512" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-width="21">
+      <path d="M-20 138H128Q148 138 162 152L234 224Q256 246 278 224L350 152Q364 138 384 138H532"/>
+      <path d="M-20 374H128Q148 374 162 360L234 288Q256 266 278 288L350 360Q364 374 384 374H532"/>
+    </g>
+  </mask>
+  <g mask="url(#pix-gaps)">
+    <rect x="67.9" y="67.9" width="376.2" height="376.2" rx="74.8" transform="rotate(45 256 256)" fill="#4DB6AC"/>
+  </g>
+</svg>

@@ -11,13 +11,11 @@ const formatLastLogin = (timestamp) =>
         ? new Date(timestamp.seconds * 1000).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
         : "—";
 
-// Perfil do usuário e preferências do site
 export default function UserModal({ open, onClose }) {
     const { user, loading: authLoading } = useAuth();
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Busca o perfil sempre que o modal abre
     useEffect(() => {
         if (!open || authLoading) return;
         if (!user) {
@@ -64,7 +62,6 @@ export default function UserModal({ open, onClose }) {
                     <p className="text-sm text-ink-muted">Nenhum dado encontrado.</p>
                 ) : (
                     <>
-                        {/* Foto, nome e email */}
                         <div className="flex items-center gap-4">
                             {profile.photo ? (
                                 <img
@@ -91,7 +88,6 @@ export default function UserModal({ open, onClose }) {
                     </>
                 )}
 
-                {/* Preferências */}
                 <div className="flex flex-col gap-3 pt-4 border-t border-line">
                     <h3 className="text-sm text-ink-muted">Aparência</h3>
                     <ThemeToggle />

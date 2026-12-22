@@ -29,11 +29,8 @@ const optionsType = [
   { value: "saida", label: "Saída" },
 ];
 
-// Mesma altura dos selects (38px)
 const inputClass = "field w-full h-[38px] px-2";
 
-// Formulário de novo lançamento de um banco.
-// `children` aparece ao lado do botão Adicionar (ex.: "Pagar Cartão").
 export default function TransactionForm({ bankId, children }) {
   const { user } = useAuth();
   const [desc, setDesc] = useState("");
@@ -73,7 +70,7 @@ export default function TransactionForm({ bankId, children }) {
         uid: user.uid,
         bankId,
         desc,
-        amount: totalAmount / installmentsCount, // valor de cada parcela
+        amount: totalAmount / installmentsCount,
         expense: false,
         payment: payment.value,
         installments: installments?.value || "À Vista",
@@ -89,7 +86,6 @@ export default function TransactionForm({ bankId, children }) {
 
   return (
     <div className="w-full flex flex-col gap-6">
-      {/* Linha 1: 5 colunas iguais (2 em telas médias, 1 no celular) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 w-full">
         <div className="flex flex-col sm:col-span-2 xl:col-span-1">
           <span className="text-sm text-ink-muted">Forma de Pagamento</span>
@@ -146,8 +142,6 @@ export default function TransactionForm({ bankId, children }) {
         </div>
       </div>
 
-      {/* Linha 2: a descrição (flex-1) ocupa o espaço que sobra; os botões
-          descem para outra linha quando não cabem */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap w-full gap-4 sm:items-end">
         <div className="flex flex-col flex-1 sm:basis-60">
           <span className="text-sm text-ink-muted">Descrição</span>

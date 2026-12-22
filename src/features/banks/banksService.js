@@ -1,8 +1,7 @@
 import { collection, deleteDoc, doc, setDoc } from "firebase/firestore";
 import { db } from "lib/firebase";
 
-// Bancos ficam em users/{uid}/banks. O Pix existe sempre e não pode ser apagado.
-
+// nao sera possivel alterar
 export const PIX_BANK = {
     id: "pix",
     name: "Pix",
@@ -10,16 +9,26 @@ export const PIX_BANK = {
     path: "/dashboard/gastos/pix",
 };
 
+const LOGO_IDS = ["pix", "amazon"]; // Apenas essas comuns nao existem imagem na API
+
+export const bankLogo = (id) => (LOGO_IDS.includes(id) ? `/images/banks/${id}.svg` : null);
+
 export const banksCollection = (uid) => collection(db, "users", uid, "banks");
 
-export const bankIdFromName = (name) => name.toLowerCase().replace(/\s+/g, "");
+export const bankIdFromName = (name) =>
+    name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
 
-export function createBank(uid, name) {
-    const id = bankIdFromName(name);
+export function createBank(uid, bank) {
+    const id = bankIdFromName(bank.name);
     return setDoc(doc(db, "users", uid, "banks", id), {
         id,
-        name,
-        src: `/images/cards/${id}card.png`,
+        name: bank.name,
+        code: bank.code ?? null,
+        logo: bank.logo_url ?? null,
         path: `/dashboard/gastos/${id}`,
     });
 }

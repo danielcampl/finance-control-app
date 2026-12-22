@@ -8,7 +8,6 @@ const inputClass = "field w-full px-3 py-2";
 export default function HelpModal({ open, onClose }) {
     const [status, setStatus] = useState("idle");
 
-    // Começa sem mensagens antigas sempre que o modal abre
     useEffect(() => {
         if (open) setStatus("idle");
     }, [open]);

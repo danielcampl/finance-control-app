@@ -9,7 +9,7 @@ export default function Sidebar({ children }) {
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    // Encerra a sessão e volta para a página inicial
+    // logout na conta google
     const handleLogout = async () => {
         try {
             await logout();
@@ -21,7 +21,8 @@ export default function Sidebar({ children }) {
 
     return (
         <aside className="w-full md:w-60 md:h-[calc(100vh-2rem)] sticky top-4 z-40 shrink-0">
-            {/* Celular: tocar fora fecha o menu */}
+
+            {/* Menu mobile */}
             {menuOpen && (
                 <div className="fixed inset-0 bg-black/40 md:hidden" onClick={() => setMenuOpen(false)} aria-hidden="true" />
             )}
@@ -41,7 +42,6 @@ export default function Sidebar({ children }) {
                     </button>
                 </div>
 
-                {/* No celular abre pelo botão e fecha ao escolher um item */}
                 <div
                     id="main-menu"
                     onClick={() => setMenuOpen(false)}
@@ -68,7 +68,6 @@ export function SidebarItem({ icon, text, alert, onClick, to }) {
     const navigate = useNavigate();
     const { pathname } = useLocation();
 
-    // Ativo na própria rota e nas sub-rotas (ex.: /dashboard/gastos/nubank)
     const active = pathname === to || pathname.startsWith(`${to}/`);
 
     const handleClick = () => {

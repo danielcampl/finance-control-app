@@ -1,5 +1,3 @@
-// As cores vêm das variáveis --c-* de src/styles/global.css, que mudam
-// conforme o tema (escuro/claro). Para alterar uma cor, edite lá.
 const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 module.exports = {
@@ -10,19 +8,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: token("canvas"),            // fundo da página
+        canvas: token("canvas"),
         surface: {
-          DEFAULT: token("surface"),        // cards, barra de navegação
-          raised: token("surface-raised"),  // inputs, item ativo, hover
+          DEFAULT: token("surface"),
+          raised: token("surface-raised"),
         },
-        line: token("line"),                // bordas e divisórias
+        line: token("line"),
         ink: {
-          DEFAULT: token("ink"),            // texto principal
-          muted: token("ink-muted"),        // texto secundário
-          subtle: token("ink-subtle"),      // placeholders, legendas
+          DEFAULT: token("ink"),
+          muted: token("ink-muted"),
+          subtle: token("ink-subtle"),
         },
         accent: {
-          DEFAULT: token("accent"),         // laranja de destaque
+          DEFAULT: token("accent"),
           hover: token("accent-hover"),
         },
         success: token("success"),
