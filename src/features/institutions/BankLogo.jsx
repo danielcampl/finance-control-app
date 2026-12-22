@@ -1,5 +1,5 @@
 import { QrCode } from "lucide-react";
-import { bankLogo, PIX_BANK } from "features/expenses/banksService";
+import { bankLogo } from "features/institutions/institutions";
 import { useState } from "react";
 
 // obrigado Claude novamente
@@ -27,7 +27,7 @@ export default function BankLogo({ bank, size = "md" }) {
         <span
             className={`${box} shrink-0 bg-accent/15 text-accent font-bold flex items-center justify-center ${size === "sm" ? "text-xs" : "text-2xl"}`}
         >
-            {bank.id === PIX_BANK.id ? <QrCode size={size === "sm" ? 14 : 26} /> : bank.name?.charAt(0).toUpperCase()}
+            {bank.id === "pix" ? <QrCode size={size === "sm" ? 14 : 26} /> : bank.name?.charAt(0).toUpperCase()}
         </span>
     );
 }
