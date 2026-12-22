@@ -6,7 +6,6 @@ const OPTIONS = [
     { id: "light", label: "Claro", Icon: Sun },
 ];
 
-// Escolha entre tema escuro e claro
 export default function ThemeToggle() {
     const { theme, setTheme } = useTheme();
 

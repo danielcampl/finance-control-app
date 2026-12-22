@@ -1,7 +1,3 @@
-// As cores ficam em src/styles/global.css (variáveis --c-*), uma versão por tema.
-
-// Lê as cores do tema ativo, para quem não entende variáveis CSS (ex.: chart.js).
-// Use junto com useTheme(), para o componente renderizar de novo ao trocar o tema.
 export function getColors() {
   const style = getComputedStyle(document.documentElement);
   const read = (name) =>
@@ -20,12 +16,10 @@ export function getColors() {
   };
 }
 
-// "rgb(1, 2, 3)" → "rgba(1, 2, 3, alpha)"
 export const withAlpha = (rgb, alpha) => rgb.replace("rgb(", "rgba(").replace(")", `, ${alpha})`);
 
 const cssVar = (name) => `rgb(var(--c-${name}))`;
 
-// Cores dos componentes do react-select (prop `theme`)
 export const selectTheme = (theme) => ({
   ...theme,
   borderRadius: 10,

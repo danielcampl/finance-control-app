@@ -17,7 +17,6 @@ import {
     HandCoins,
 } from "lucide-react";
 
-// 1 coluna no celular, 2 no tablet e 3 quando os valores cabem
 const CARD_GRID = "grid grid-cols-1 md:grid-cols-2 min-[1340px]:grid-cols-3 gap-3 md:gap-6";
 
 const sumBy = (list, predicate) =>
@@ -27,10 +26,8 @@ export default function Painel() {
     const { transactions } = useTransactions();
     const { bankNames } = useBanks();
 
-    // Lançamentos ainda não quitados (o gráfico usa todos, para mostrar o histórico)
     const openTransactions = useMemo(() => transactions.filter((t) => !t.settled), [transactions]);
 
-    // Entradas/saídas em aberto por banco
     const summaryByBank = useMemo(() => {
         const byBank = {};
         openTransactions.forEach((t) => {

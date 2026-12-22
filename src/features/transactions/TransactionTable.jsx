@@ -3,7 +3,6 @@ import { deleteTransaction } from "features/transactions/transactionsService";
 import TransactionRow from "features/transactions/TransactionRow";
 import TransactionCard from "features/transactions/TransactionCard";
 
-// Tabela da fatura em aberto de um banco (mais antigo → mais recente)
 export default function TransactionTable({ items }) {
   const { user } = useAuth();
 
@@ -24,7 +23,6 @@ export default function TransactionTable({ items }) {
 
   return (
     <div className="w-full lg:max-h-[390px] mx-auto px-4 py-1 lg:py-4 panel-glass text-ink rounded-lg">
-      {/* Telas pequenas: lista */}
       <ul className="lg:hidden">
         {sorted.length === 0 && (
           <li className="py-3 text-sm text-ink-muted">Nenhum lançamento em aberto.</li>
@@ -34,7 +32,6 @@ export default function TransactionTable({ items }) {
         ))}
       </ul>
 
-      {/* Telas grandes: tabela */}
       <div className="hidden lg:block max-h-[290px] overflow-y-auto overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead className="sticky top-0 bg-surface text-ink-muted">

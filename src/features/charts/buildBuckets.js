@@ -1,10 +1,8 @@
-// Lógica dos períodos do gráfico de entradas e saídas
 import { dayMonth, monthLong, monthShort } from "lib/format";
 
+// Obrigado claude
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Períodos do gráfico, sempre alinhados ao calendário: começam no dia 1
-// do mês mais antigo e vão até o fim do mês atual.
 export const PERIODS = [
     { id: "1m", label: "1 mês", unit: "day", months: 1, subtitle: "Mês atual, por dia" },
     { id: "3m", label: "3 meses", unit: "week", months: 3, subtitle: "Últimos 3 meses, por semana" },
@@ -13,16 +11,13 @@ export const PERIODS = [
 ];
 
 const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-// Dias entre duas datas locais (Math.round compensa o horário de verão)
 const daysBetween = (a, b) => Math.round((startOfDay(b) - startOfDay(a)) / DAY_MS);
 
-// Cria os intervalos do período e soma entradas/saídas de cada um.
-// Intervalos que ainda não começaram ficam em zero.
 export function buildBuckets(period, transactions) {
     const today = startOfDay(new Date());
     const { unit, months } = period;
     const first = new Date(today.getFullYear(), today.getMonth() - (months - 1), 1);
-    const end = new Date(today.getFullYear(), today.getMonth() + 1, 1); // dia 1 do próximo mês
+    const end = new Date(today.getFullYear(), today.getMonth() + 1, 1);
     const buckets = [];
     let indexOf;
 
@@ -61,7 +56,7 @@ export function buildBuckets(period, transactions) {
         const d = new Date(t.date);
         if (Number.isNaN(d.getTime()) || d < first || d >= end) return;
         const bucket = buckets[indexOf(d)];
-        if (!bucket || bucket.future) return; // fora do período ou no futuro
+        if (!bucket || bucket.future) return;
         if (t.type === "entrada") bucket.income += Number(t.amount) || 0;
         else if (t.type === "saida") bucket.expense += Number(t.amount) || 0;
     });

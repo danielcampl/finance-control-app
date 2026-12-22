@@ -36,18 +36,18 @@ export default function DashboardLayout() {
             key={page.path}
             icon={icons[page.name]}
             text={page.name}
-            to={`/dashboard/${page.path.replace("/*", "")}`}
+            to={`/dashboard/${page.path.replace("/*", "")}`} // páginas dashboard logadas
           />
         ))}
         <SidebarItem
           icon={icons["Usuário"]}
           text="Usuário"
-          onClick={() => setUserOpen(true)}
+          onClick={() => setUserOpen(true)} // direciona para o modal do user
         />
         <SidebarItem
           icon={icons["Ajuda"]}
           text="Ajuda"
-          onClick={() => setHelpOpen(true)}
+          onClick={() => setHelpOpen(true)} // direciona para o modal de ajuda
         />
       </Sidebar>
 

@@ -17,15 +17,13 @@ const SLICES = [
 const formatPercent = (value) =>
     value.toLocaleString("pt-BR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-// Gráfico de rosca com a divisão entre entradas e saídas no período escolhido
 export default function IncomeExpenseDonut({ transactions }) {
-    useTheme(); // renderiza de novo ao trocar o tema
+    useTheme();
     const colors = getColors();
 
     const [periodId, setPeriodId] = useState("1m");
     const period = PERIODS.find((p) => p.id === periodId);
 
-    // Soma de entradas e saídas dentro do período
     const totals = useMemo(() => {
         const buckets = buildBuckets(period, transactions);
         return {
@@ -42,7 +40,6 @@ export default function IncomeExpenseDonut({ transactions }) {
         labels: SLICES.map((s) => s.label),
         datasets: [
             {
-                // Sem lançamentos, mostra um anel cinza vazio
                 data: hasData ? SLICES.map((s) => totals[s.key]) : [1],
                 backgroundColor: hasData ? SLICES.map((s) => colors[s.color]) : [colors.line],
                 borderWidth: 0,
@@ -83,7 +80,6 @@ export default function IncomeExpenseDonut({ transactions }) {
                     <p className="text-sm text-ink-subtle">{period.subtitle.split(",")[0]}</p>
                 </div>
 
-                {/* Seletor de período */}
                 <select
                     value={periodId}
                     onChange={(e) => setPeriodId(e.target.value)}
@@ -99,7 +95,6 @@ export default function IncomeExpenseDonut({ transactions }) {
             </div>
 
             <div className="flex flex-col lg:flex-row items-center gap-4 lg:gap-8">
-                {/* Rosca com o saldo no centro */}
                 <div className="relative w-56 h-56 shrink-0">
                     <Doughnut data={data} options={options} />
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -110,7 +105,6 @@ export default function IncomeExpenseDonut({ transactions }) {
                     </div>
                 </div>
 
-                {/* Legenda: cor, nome, porcentagem e valor */}
                 <ul className="w-full flex-1 flex flex-col">
                     {SLICES.map((s) => (
                         <li

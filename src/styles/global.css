@@ -15,12 +15,6 @@ body {
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- Temas ----------
-   --c-*: cores em "R G B", usadas pelo Tailwind (tailwind.config.js), pelo
-   react-select e pelos gráficos (styles/theme.js). As demais variáveis
-   definem o acabamento de cards e botões. */
-
-/* Escuro (padrão) */
 :root {
   color-scheme: dark;
 
@@ -91,7 +85,6 @@ body {
   --danger-btn-bg: #221113;
 }
 
-/* Claro */
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -142,7 +135,6 @@ body {
   --danger-btn-bg: #FEF2F2;
 }
 
-/* Ligada por um instante ao trocar o tema (features/theme/useTheme.js) */
 .theme-switching,
 .theme-switching *,
 .theme-switching *::before,
@@ -150,7 +142,6 @@ body {
   transition: none !important;
 }
 
-/* Luzes do fundo dinâmico, movidas por components/ui/DynamicBackground.jsx */
 .bg-light {
   position: absolute;
   width: max(70vw, 600px);
@@ -174,11 +165,6 @@ body {
   background: radial-gradient(circle, var(--light-3), transparent 65%);
 }
 
-/* Efeitos de luz dos cards e botões. Ficam fora de @layer para ter
-   prioridade sobre as classes utilitárias do Tailwind. */
-
-/* Card metálico sólido (não deixa o fundo dinâmico atravessar): degradê diagonal, reflexo e aresta clara no topo.
-   .panel-glass usa o mesmo visual, sem o hover (sidebar, cabeçalho, painéis). */
 .card-glow,
 .panel-glass {
   background-color: var(--card-bg);
@@ -195,7 +181,6 @@ body {
     background-color 0.5s var(--ease-soft),
     transform 0.5s var(--ease-soft);
 }
-/* Só com mouse: no toque, o hover ficaria "preso" depois de tocar no card */
 @media (hover: hover) {
   .card-glow:hover {
     transform: translateY(-3px);
@@ -206,7 +191,6 @@ body {
   }
 }
 
-/* Luz que segue o mouse (posição em --mx/--my, definida em styles/glow.js) */
 .card-glow::before,
 .card-glow::after {
   content: "";
@@ -217,7 +201,6 @@ body {
   opacity: 0;
   transition: opacity 0.6s var(--ease-soft);
 }
-/* brilho suave na superfície */
 .card-glow::before {
   z-index: -1;
   background: radial-gradient(
@@ -226,7 +209,6 @@ body {
     transparent 45%
   );
 }
-/* borda que acende perto do cursor */
 .card-glow::after {
   padding: 1px;
   background: radial-gradient(
@@ -256,7 +238,6 @@ body {
   }
 }
 
-/* Cantos arredondados do layout flutuante */
 .card-glow,
 .panel-glass {
   border-radius: 1rem;
@@ -267,8 +248,6 @@ body {
   border-radius: 0.75rem;
 }
 
-/* Campos de formulário (input, textarea): fundo, borda e texto do tema.
-   Mesmas cores do selectTheme em styles/theme.js, usado no react-select. */
 .field {
   color: rgb(var(--c-field-text));
   background-color: rgb(var(--c-surface-raised));
@@ -283,7 +262,6 @@ body {
   border-color: rgb(var(--c-accent));
 }
 
-/* Celular: com menos de 16px o iPhone dá zoom na página ao tocar no campo */
 @media (max-width: 767px) {
   .field,
   select.btn-glass {
@@ -291,7 +269,6 @@ body {
   }
 }
 
-/* Botão principal: laranja com reflexo e halo */
 .btn-glow {
   color: #fff;
   background-color: #F2541B;
@@ -311,7 +288,6 @@ body {
 }
 .btn-glow:active { transform: translateY(1px); }
 
-/* Botão secundário / item ativo: metal escovado */
 .btn-glass {
   color: rgb(var(--c-ink));
   background-color: var(--btn-bg);
@@ -327,7 +303,6 @@ body {
   box-shadow: var(--btn-shadow-hover);
 }
 
-/* Item ativo da sidebar: fundo laranja suave, borda e ícone em destaque */
 .nav-active {
   color: rgb(var(--c-ink));
   background-color: rgba(242, 84, 27, 0.14);
@@ -342,7 +317,6 @@ body {
   color: rgb(var(--c-accent));
 }
 
-/* Botão de perigo: vermelho escuro com halo */
 .btn-glow-danger {
   color: var(--danger-btn-text);
   background-color: var(--danger-btn-bg);

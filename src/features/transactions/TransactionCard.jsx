@@ -2,7 +2,6 @@ import { IoTrashBinSharp, IoArrowDownCircleOutline, IoArrowUpCircleOutline } fro
 import { FaEdit } from "react-icons/fa";
 import { formatBRL } from "lib/format";
 
-// Versão para telas pequenas da linha da tabela (TransactionRow)
 export default function TransactionCard({ item, onDelete, onEdit }) {
   const installments =
     !item.installments || item.installments === "À Vista"

@@ -10,7 +10,6 @@ import FinanceSummary from "features/transactions/FinanceSummary";
 import TransactionForm from "features/transactions/TransactionForm";
 import TransactionTable from "features/transactions/TransactionTable";
 
-// Fatura em aberto de um banco: resumo, novo lançamento e tabela
 export default function Banco() {
   const navigate = useNavigate();
   const { bankId } = useParams();
@@ -51,7 +50,6 @@ export default function Banco() {
           Voltar
         </button>
 
-        {/* Lista de bancos com botão remover */}
         <div className="flex gap-2">
           {bank && bank.id !== PIX_BANK.id && (
             <button

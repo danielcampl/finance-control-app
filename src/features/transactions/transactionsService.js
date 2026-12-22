@@ -1,8 +1,6 @@
 import { addDoc, collection, deleteDoc, doc, updateDoc } from "firebase/firestore";
 import { db } from "lib/firebase";
 
-// Lançamentos ficam em users/{uid}/transactions
-
 export const transactionsCollection = (uid) => collection(db, "users", uid, "transactions");
 const transactionRef = (uid, id) => doc(db, "users", uid, "transactions", id);
 
@@ -10,11 +8,8 @@ export const addTransaction = (uid, data) => addDoc(transactionsCollection(uid),
 
 export const updateTransaction = (uid, id, data) => updateDoc(transactionRef(uid, id), data);
 
-// Apaga de verdade (usado só para corrigir lançamentos feitos por engano)
 export const deleteTransaction = (uid, id) => deleteDoc(transactionRef(uid, id));
 
-// Paga a fatura: nada é apagado. À vista e última parcela ficam quitados
-// (`settled`) e continuam salvos para o Histórico; parcelados avançam 1 parcela.
 export async function payBill(uid, transactions) {
     const settle = { settled: true, settledAt: new Date().toISOString() };
 
@@ -35,7 +30,6 @@ export async function payBill(uid, transactions) {
     }
 }
 
-// Soma de entradas, saídas e saldo de uma lista de lançamentos
 export function summarize(transactions) {
     let income = 0;
     let expense = 0;

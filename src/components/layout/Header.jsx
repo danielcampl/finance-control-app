@@ -4,7 +4,6 @@ import { useState } from "react";
 import { UserRound } from "lucide-react";
 
 export default function Header() {
-    // Usuário logado (null enquanto carrega ou se ninguém estiver logado)
     const { user } = useAuth();
     const [userOpen, setUserOpen] = useState(false);
 
@@ -19,7 +18,8 @@ export default function Header() {
                     <span className="text-sm text-ink-subtle truncate">{user.displayName}</span>
                 )}
             </div>
-
+            
+            {/*Abre o modal ao clicar na foto de perfil */}
             <UserModal open={userOpen} onClose={() => setUserOpen(false)} />
            
             {user?.photoURL && (
