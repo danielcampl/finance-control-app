@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { onSnapshot } from "firebase/firestore";
 import { useAuth } from "features/auth/useAuth";
-import { PIX_BANK, banksCollection } from "features/banks/banksService";
+import { PIX_BANK, banksCollection } from "features/expenses/banksService";
 
 export function useBanks() {
     const { user, loading: authLoading } = useAuth();

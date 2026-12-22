@@ -1,14 +1,14 @@
 import { CardBody } from "@material-tailwind/react";
 import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
-import { useBanks } from "features/banks/useBanks";
-import { PIX_BANK, deleteBank } from "features/banks/banksService";
+import { useBanks } from "features/expenses/useBanks";
+import { PIX_BANK, deleteBank } from "features/expenses/banksService";
 
-import { useTransactions } from "features/transactions/useTransactions";
-import { payBill, summarize } from "features/transactions/transactionsService";
-import FinanceSummary from "features/transactions/FinanceSummary";
-import TransactionForm from "features/transactions/TransactionForm";
-import TransactionTable from "features/transactions/TransactionTable";
+import { useTransactions } from "features/expenses/useTransactions";
+import { payBill, summarize } from "features/expenses/transactionsService";
+import FinanceSummary from "features/expenses/FinanceSummary";
+import TransactionForm from "features/expenses/TransactionForm";
+import TransactionTable from "features/expenses/TransactionTable";
 
 export default function Banco() {
   const navigate = useNavigate();

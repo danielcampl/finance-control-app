@@ -3,8 +3,8 @@ import { Card, CardBody } from "@material-tailwind/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { IoArrowDownCircleOutline, IoArrowUpCircleOutline } from "react-icons/io5";
 
-import { useTransactions } from "features/transactions/useTransactions";
-import { useBanks } from "features/banks/useBanks";
+import { useTransactions } from "features/expenses/useTransactions";
+import { useBanks } from "features/expenses/useBanks";
 import { formatBRL, monthLong as monthTitle, monthShortYear as shortMonth } from "lib/format";
 
 const monthKey = (d) => d.getFullYear() * 12 + d.getMonth();

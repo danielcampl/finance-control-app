@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import Select from "react-select";
 import { selectTheme } from "styles/theme";
 import { useAuth } from "features/auth/useAuth";
-import { bankIdFromName, createBank } from "features/banks/banksService";
-import useBankDirectory from "features/banks/useBankDirectory";
-import BankLogo from "features/banks/BankLogo";
+import { bankIdFromName, createBank } from "features/expenses/banksService";
+import useBankDirectory from "features/institutions/useBankDirectory";
+import BankLogo from "features/institutions/BankLogo";
 
 // Bancos mais usados - colocar em grupos separados para facilitar meu acesso
 const COMMON_BANKS = [

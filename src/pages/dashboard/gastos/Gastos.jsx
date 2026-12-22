@@ -6,7 +6,7 @@ import {
 
 import { Footer } from "components/layout/Footer";
 import Header from "components/layout/Header";
-import BankList from "features/banks/BankList";
+import BankList from "features/expenses/BankList";
 
 export default function Gastos() {
   const match = useMatch("/dashboard/gastos/:bankId");

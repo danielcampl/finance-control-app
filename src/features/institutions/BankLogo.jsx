@@ -1,5 +1,5 @@
 import { QrCode } from "lucide-react";
-import { bankLogo, PIX_BANK } from "features/banks/banksService";
+import { bankLogo, PIX_BANK } from "features/expenses/banksService";
 import { useState } from "react";
 
 // obrigado Claude novamente

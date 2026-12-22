@@ -1,7 +1,7 @@
 import { useAuth } from "features/auth/useAuth";
-import { deleteTransaction } from "features/transactions/transactionsService";
-import TransactionRow from "features/transactions/TransactionRow";
-import TransactionCard from "features/transactions/TransactionCard";
+import { deleteTransaction } from "features/expenses/transactionsService";
+import TransactionRow from "features/expenses/TransactionRow";
+import TransactionCard from "features/expenses/TransactionCard";
 
 export default function TransactionTable({ items }) {
   const { user } = useAuth();

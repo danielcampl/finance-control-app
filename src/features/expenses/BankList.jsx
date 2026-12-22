@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { useBanks } from "features/banks/useBanks";
-import BankCreator from "features/banks/BankCreator";
-import BankLogo from "features/banks/BankLogo";
+import { useBanks } from "features/expenses/useBanks";
+import BankCreator from "features/expenses/BankCreator";
+import BankLogo from "features/institutions/BankLogo";
 import { ChevronRight } from "lucide-react";
 
 export default function BankList() {

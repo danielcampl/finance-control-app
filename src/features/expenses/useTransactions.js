@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { onSnapshot, query, where } from "firebase/firestore";
 import { useAuth } from "features/auth/useAuth";
-import { transactionsCollection } from "features/transactions/transactionsService";
+import { transactionsCollection } from "features/expenses/transactionsService";
 
 export function useTransactions({ bankId, onlyOpen = false } = {}) {
     const { user, loading: authLoading } = useAuth();

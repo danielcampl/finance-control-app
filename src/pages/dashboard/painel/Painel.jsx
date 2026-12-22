@@ -4,10 +4,10 @@ import { Card, CardBody, Typography } from "@material-tailwind/react";
 import { Footer } from "components/layout/Footer";
 import Header from "components/layout/Header";
 import { formatBRL } from "lib/format";
-import { useTransactions } from "features/transactions/useTransactions";
-import { summarize } from "features/transactions/transactionsService";
-import { useBanks } from "features/banks/useBanks";
-import IncomeExpenseDonut from "features/charts/IncomeExpenseDonut";
+import { useTransactions } from "features/expenses/useTransactions";
+import { summarize } from "features/expenses/transactionsService";
+import { useBanks } from "features/expenses/useBanks";
+import IncomeExpenseDonut from "features/expenses/IncomeExpenseDonut";
 import { Historico } from "..";
 import {
     CreditCard,

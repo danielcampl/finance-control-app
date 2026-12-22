@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker.css";
 
 import { selectTheme } from "styles/theme";
 import { useAuth } from "features/auth/useAuth";
-import { addTransaction } from "features/transactions/transactionsService";
+import { addTransaction } from "features/expenses/transactionsService";
 
 const optionsPayment = [
   { value: "Crédito", label: "Crédito" },
