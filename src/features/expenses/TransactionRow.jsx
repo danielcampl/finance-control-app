@@ -41,7 +41,7 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
         <div className="flex justify-center gap-3">
           <IoTrashBinSharp
             onClick={() => onDelete(item.id)}
-            className="w-5 h-5 text-danger cursor-pointer hover:opacity-70 transition"
+            className="w-4 h-4 text-danger cursor-pointer hover:opacity-70 transition"
           />
           <FaEdit
             onClick={() =>
@@ -55,7 +55,7 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
                 date: item.date,
               })
             }
-            className="w-5 h-5 text-ink-muted cursor-pointer hover:text-accent transition"
+            className="w-4 h-4 text-ink-muted cursor-pointer hover:text-accent transition"
           />
         </div>
       </td>
