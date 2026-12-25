@@ -49,7 +49,7 @@ export default function Sidebar({ children }) {
                 >
                     <ul className="flex flex-col md:flex-1 md:gap-1">{children}</ul>
 
-                    <ul>
+                    <ul className="border-t border-line py-4">
                         <li
                             onClick={handleLogout}
                             className="relative flex items-center py-2 px-3 my-1 border border-transparent font-medium rounded-xl cursor-pointer transition-colors gap-2 text-ink-muted hover:bg-ink/10 hover:text-ink"
@@ -64,7 +64,7 @@ export default function Sidebar({ children }) {
     );
 }
 
-export function SidebarItem({ icon, text, alert, onClick, to }) {
+export function SidebarItem({ icon, text, alert, badge, onClick, to }) {
     const navigate = useNavigate();
     const { pathname } = useLocation();
 
@@ -91,6 +91,11 @@ export function SidebarItem({ icon, text, alert, onClick, to }) {
         >
             {icon}
             <span>{text}</span>
+            {badge > 0 && (
+                <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center">
+                    {badge > 9 ? "9+" : badge}
+                </span>
+            )}
             {alert && (
                 <div
                     className={`absolute right-2 w-2 h-2 rounded bg-accent`}

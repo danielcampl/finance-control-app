@@ -317,6 +317,12 @@ body {
   color: rgb(var(--c-accent));
 }
 
+.table-head {
+  background:
+    linear-gradient(rgb(var(--c-ink) / 0.08), rgb(var(--c-ink) / 0.08)),
+    rgb(var(--c-surface-raised));
+}
+
 .btn-glow-danger {
   color: var(--danger-btn-text);
   background-color: var(--danger-btn-bg);

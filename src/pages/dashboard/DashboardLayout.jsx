@@ -14,10 +14,13 @@ import routes from "app/routes";
 import { useState } from "react";
 import UserModal from "features/user/UserModal";
 import HelpModal from "features/help/HelpModal";
+import { useReminders } from "features/reminders/useReminders";
 
 export default function DashboardLayout() {
   const [userOpen, setUserOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const { pendingCount } = useReminders();
+
   const icons = {
     Painel: <LayoutDashboard size={20} />,
     Gastos: <DollarSign size={20} />,
@@ -36,6 +39,7 @@ export default function DashboardLayout() {
             key={page.path}
             icon={icons[page.name]}
             text={page.name}
+            badge={page.name === "Lembretes" ? pendingCount : undefined}
             to={`/dashboard/${page.path.replace("/*", "")}`} // páginas dashboard logadas
           />
         ))}
