@@ -5,16 +5,16 @@ export default function ReminderRow({ item, onDelete }) {
   return (
     <tr className="border-b border-line">
       {/* Descrição */}
-      <td className="py-3 break-all">{item.desc}</td>
+      <td className="py-2 break-all">{item.desc}</td>
 
       {/* Valor */}
-      <td className="py-3 break-all">{item.amount}</td>
+      <td className="py-2 break-all">{item.amount}</td>
 
       {/* Categoria */}
-      <td className="py-3 text-start">{item.category}</td>
+      <td className="py-2 text-start">{item.category}</td>
 
       {/* Data */}
-      <td className="py-3 text-start">
+      <td className="py-2 text-start">
         <span className={`px-2 py-0.5 rounded-md ${isDue(item) ? "bg-danger/15 text-danger font-medium" : ""}`}>
           {new Date(item.date).toLocaleDateString("pt-BR")}
         </span>

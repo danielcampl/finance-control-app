@@ -20,11 +20,11 @@ import {
     HandCoins,
 } from "lucide-react";
 
-const CARD_GRID = "grid grid-cols-2 md:grid-cols-2 min-[1340px]:grid-cols-3 gap-3 md:gap-6";
-const STAT_CARD = "card-glow overflow-hidden p-3 md:p-6 flex items-center gap-2 md:gap-4 text-ink";
-const STAT_ICON = "w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-full flex items-center justify-center";
+const CARD_GRID = "grid grid-cols-2 md:grid-cols-2 min-[1340px]:grid-cols-3 gap-3 md:gap-4";
+const STAT_CARD = "card-glow overflow-hidden p-3 md:p-4 flex items-center gap-2 md:gap-3 text-ink";
+const STAT_ICON = "w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-full flex items-center justify-center";
 const STAT_LABEL = "text-xs md:text-sm font-medium text-ink-muted";
-const STAT_VALUE = "text-base md:text-2xl font-bold truncate";
+const STAT_VALUE = "text-base md:text-xl font-bold truncate";
 const BANK_GRID = "grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 md:gap-4";
 
 const sumBy = (list, predicate) =>
@@ -51,14 +51,14 @@ export default function Painel() {
     const totalGastos = totalCredito + totalDebito + totalPix;
 
     return (
-        <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4 md:gap-6">
+        <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4">
             <Header />
-            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4 md:gap-6">
+            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4">
                 <div className={CARD_GRID}>
                     {/* Card fixo: Crédito Utilizado */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-danger/20`}>
-                            <CreditCard className="w-4 h-4 md:w-[22px] md:h-[22px] text-danger" />
+                            <CreditCard className="w-4 h-4 md:w-5 md:h-5 text-danger" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Crédito Utilizado</p>
@@ -68,7 +68,7 @@ export default function Painel() {
                     {/* Card fixo: Débito Utilizado */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-danger/20`}>
-                            <CreditCard className="w-4 h-4 md:w-[22px] md:h-[22px] text-danger" />
+                            <CreditCard className="w-4 h-4 md:w-5 md:h-5 text-danger" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Débito Utilizado</p>
@@ -78,7 +78,7 @@ export default function Painel() {
                     {/* Card fixo: Total de Gastos */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-danger/20`}>
-                            <DollarSign className="w-4 h-4 md:w-[22px] md:h-[22px] text-danger" />
+                            <DollarSign className="w-4 h-4 md:w-5 md:h-5 text-danger" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Total de Gastos</p>
@@ -88,7 +88,7 @@ export default function Painel() {
                     {/* Card fixo: Total de Investimentos*/}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-success/20`}>
-                            <ChartNoAxesColumnIncreasing className="w-4 h-4 md:w-[22px] md:h-[22px] text-success" />
+                            <ChartNoAxesColumnIncreasing className="w-4 h-4 md:w-5 md:h-5 text-success" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Total de Investimentos</p>
@@ -98,7 +98,7 @@ export default function Painel() {
                     {/* Card fixo: Total de Reservas */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-success/20`}>
-                            <Wallet className="w-4 h-4 md:w-[22px] md:h-[22px] text-success" />
+                            <Wallet className="w-4 h-4 md:w-5 md:h-5 text-success" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Total de Reservas</p>
@@ -108,7 +108,7 @@ export default function Painel() {
                     {/* Card fixo: Total de Dividendos */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-success/20`}>
-                            <HandCoins className="w-4 h-4 md:w-[22px] md:h-[22px] text-success" />
+                            <HandCoins className="w-4 h-4 md:w-5 md:h-5 text-success" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Total de Dividendos</p>
@@ -117,47 +117,59 @@ export default function Painel() {
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-4 md:gap-6 md:flex-row">
+                <div className="flex flex-col gap-4 2xl:flex-row 2xl:*:flex-1 2xl:*:min-w-0">
                     <InvestmentChart items={[]} />
                     <IncomeExpenseDonut transactions={transactions} />
                 </div>
 
-                <Typography className="!text-ink-muted text-xl md:text-2xl font-bold">
+                <Typography className="!text-ink-muted text-lg md:text-xl font-bold">
                     Resumo de Gastos
                 </Typography>
 
                 {/* Cards individuais */}
-                <div className={BANK_GRID}>
-                    {Object.entries(summaryByBank).map(([bankId, values]) => {
-                        const bank = banks.find((b) => b.id === bankId) ?? { id: bankId, name: bankNames[bankId] ?? bankId };
-                        const color = bankColor(bankId);
-                        return (
-                            <div key={bankId} className="card-glow overflow-hidden p-3 md:p-4 flex items-center gap-3 text-ink">
-                                {color && (
-                                    <div
-                                        className="absolute inset-0 -z-10 pointer-events-none"
-                                        style={{ backgroundColor: color, opacity: 0.12 }}
-                                    />
-                                )}
-                                <BankLogo bank={bank} size="base" />
-                                <div className="min-w-0 flex-1">
-                                    <p className={`${STAT_LABEL} truncate`}>{bank.name}</p>
-                                    <p className={`text-base md:text-lg font-bold truncate ${values.total < 0 ? "text-danger" : "text-ink"}`}>
-                                        {formatBRL(values.total)}
-                                    </p>
-                                    <p className="text-xs truncate">
-                                        <span className="text-success">+{formatBRL(values.income)}</span>
-                                        <span className="text-ink-subtle"> · </span>
-                                        <span className="text-danger">-{formatBRL(values.expense)}</span>
-                                    </p>
+                {Object.keys(summaryByBank).length === 0 ? (
+                    <div className="card-glow p-4 text-center text-sm text-ink-muted">
+                        Nenhum gasto registrado.
+                    </div>
+                ) : (
+                    <div className={BANK_GRID}>
+                        {Object.entries(summaryByBank).map(([bankId, values]) => {
+                            const bank = banks.find((b) => b.id === bankId) ?? { id: bankId, name: bankNames[bankId] ?? bankId };
+                            const color = bankColor(bankId);
+                            return (
+                                <div key={bankId} className="card-glow overflow-hidden p-3 md:p-4 flex items-center gap-3 text-ink">
+                                    {color && (
+                                        <div
+                                            className="absolute inset-0 -z-10 pointer-events-none"
+                                            style={{ backgroundColor: color, opacity: 0.12 }}
+                                        />
+                                    )}
+                                    <BankLogo bank={bank} size="base" />
+                                    <div className="min-w-0 flex-1">
+                                        <p className={`${STAT_LABEL} truncate`}>{bank.name}</p>
+                                        <p className={`text-base md:text-lg font-bold truncate ${values.total < 0 ? "text-danger" : "text-ink"}`}>
+                                            {formatBRL(values.total)}
+                                        </p>
+                                        <p className="text-xs truncate">
+                                            <span className="text-success">+{formatBRL(values.income)}</span>
+                                            <span className="text-ink-subtle"> · </span>
+                                            <span className="text-danger">-{formatBRL(values.expense)}</span>
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
-                        );
-                    })}
-                </div>
+                            );
+                        })}
+                    </div>
+                )}
+
+                <div className="flex flex-col gap-4">
+                <Typography className="!text-ink-muted text-lg md:text-xl font-bold">
+                    Histórico de Gastos
+                </Typography>
                 <Historico />
+                </div>
             </CardBody>
             <Footer />
-        </Card>
+        </Card >
     );
 }

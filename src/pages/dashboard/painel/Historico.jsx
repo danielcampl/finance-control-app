@@ -91,9 +91,9 @@ export default function Historico() {
     };
 
     return (
-        <Card className="bg-transparent text-ink shadow-none rounded-none p-0 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-6">
-            <CardBody className="w-full flex-1 p-0 flex flex-col gap-6">
-                <div className="panel-glass p-4 md:p-6 flex flex-col gap-4">
+        <Card className="bg-transparent text-ink shadow-none rounded-none p-0 w-full min-w-0 flex flex-col gap-4">
+            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4">
+                <div className="panel-glass p-4 md:p-5 flex flex-col gap-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-3 w-full sm:w-auto">
                             <button
@@ -167,7 +167,7 @@ export default function Historico() {
                         </div>
                     )}
 
-                    <div className="panel-glass px-4 py-1 lg:p-6 text-ink">
+                    <div className="panel-glass px-4 py-1 lg:p-4 text-ink">
                         {loading ? (
                             <p className="py-3 lg:py-0 text-ink-muted">Carregando...</p>
                         ) : items.length === 0 ? (
@@ -194,34 +194,34 @@ export default function Historico() {
                             </ul>
 
                             <div className="hidden lg:block overflow-x-auto">
-                                <table className="w-full border-collapse text-left text-sm md:text-base">
+                                <table className="w-full border-collapse text-left text-sm">
                                     <thead className="text-ink-muted">
                                         <tr>
-                                            <th className="pb-3 border-b border-line font-medium">Data</th>
-                                            <th className="pb-3 border-b border-line font-medium">Banco</th>
-                                            <th className="pb-3 border-b border-line font-medium">Descrição</th>
-                                            <th className="pb-3 border-b border-line font-medium">Pagamento</th>
-                                            <th className="pb-3 border-b border-line font-medium">Parcelas</th>
-                                            <th className="pb-3 border-b border-line font-medium">Valor</th>
-                                            <th className="pb-3 border-b border-line font-medium">Status</th>
+                                            <th className="pb-2 border-b border-line font-medium">Data</th>
+                                            <th className="pb-2 border-b border-line font-medium">Banco</th>
+                                            <th className="pb-2 border-b border-line font-medium">Descrição</th>
+                                            <th className="pb-2 border-b border-line font-medium">Pagamento</th>
+                                            <th className="pb-2 border-b border-line font-medium">Parcelas</th>
+                                            <th className="pb-2 border-b border-line font-medium">Valor</th>
+                                            <th className="pb-2 border-b border-line font-medium">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {visibleItems.map((t) => (
                                             <tr key={t.id} className="border-b border-line last:border-b-0">
-                                                <td className="py-3 pr-3 whitespace-nowrap">
+                                                <td className="py-2 pr-3 whitespace-nowrap">
                                                     {formatDay(t._date)}
                                                 </td>
-                                                <td className="py-3 pr-3 whitespace-nowrap">
+                                                <td className="py-2 pr-3 whitespace-nowrap">
                                                     {bankNames[t.bankId] ?? t.bankId ?? "—"}
                                                 </td>
-                                                <td className="py-3 pr-3 break-words">{t.desc}</td>
-                                                <td className="py-3 pr-3">{t.payment || "—"}</td>
-                                                <td className="py-3 pr-3">{installmentsLabel(t)}</td>
-                                                <td className="py-3 pr-3 whitespace-nowrap">
+                                                <td className="py-2 pr-3 break-words">{t.desc}</td>
+                                                <td className="py-2 pr-3">{t.payment || "—"}</td>
+                                                <td className="py-2 pr-3">{installmentsLabel(t)}</td>
+                                                <td className="py-2 pr-3 whitespace-nowrap">
                                                     <Amount transaction={t} />
                                                 </td>
-                                                <td className="py-3">
+                                                <td className="py-2">
                                                     <StatusBadge settled={t.settled} />
                                                 </td>
                                             </tr>

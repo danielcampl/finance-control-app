@@ -85,7 +85,7 @@ export default function TransactionForm({ bankId, children }) {
   };
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 w-full">
         <div className="flex flex-col sm:col-span-2 xl:col-span-1">
           <span className="text-sm text-ink-muted">Forma de Pagamento</span>

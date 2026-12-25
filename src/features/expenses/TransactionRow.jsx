@@ -9,22 +9,22 @@ export default function TransactionRow({ item, onDelete, onEdit }) {
   return (
     <tr className="border-b border-line">
       {/* Pagamento */}
-      <td className="py-3 break-all">{item.payment}</td>
+      <td className="py-2 break-all">{item.payment}</td>
 
       {/* Descrição */}
-      <td className="py-3 break-all">{item.desc}</td>
+      <td className="py-2 break-all">{item.desc}</td>
 
       {/* Valor */}
-      <td className="py-3 break-all">{item.amount}</td>
+      <td className="py-2 break-all">{item.amount}</td>
 
       {/* Parcelas */}
-      <td className="py-3 text-start">{item.installments}</td>
+      <td className="py-2 text-start">{item.installments}</td>
 
       {/* Parcelas Pagas */}
-      <td className="py-3 text-start">{item.paid}</td>
+      <td className="py-2 text-start">{item.paid}</td>
 
       {/* Data */}
-      <td className="py-3 text-start">
+      <td className="py-2 text-start">
         {new Date(item.date).toLocaleDateString("pt-BR")}
       </td>
 

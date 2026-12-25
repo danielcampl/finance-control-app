@@ -8,9 +8,9 @@ export default function Header() {
     const [userOpen, setUserOpen] = useState(false);
 
     return (
-        <header className="panel-glass w-full flex items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
+        <header className="panel-glass w-full flex items-center justify-between gap-4 px-4 py-3 md:px-5">
             <div className="flex flex-col gap-1 min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-3xl tracking-tight leading-tight">
+                <h1 className="text-xl md:text-2xl tracking-tight leading-tight">
                     <span className="font-bold text-ink">Dashboard Vault</span>{" "}
                     <span className="font-medium text-ink-muted">Finance</span>
                 </h1>

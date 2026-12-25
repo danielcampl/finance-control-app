@@ -30,7 +30,7 @@ export default function BankCreator() {
     return (
         <div className="relative z-10 p-4 panel-glass rounded-md text-ink flex flex-col gap-4">
             <h1 className="text-xl sm:text-2xl md:text-3xl tracking-tight leading-tight">
-                <span className="font-medium text-ink-muted text-[24px]">Gerenciar Bancos</span>
+                <span className="font-medium text-ink-muted text-lg md:text-xl">Gerenciar Bancos</span>
             </h1>
             <InstitutionPicker common={COMMON_BANKS} onAdd={handleCreateBank} />
         </div>

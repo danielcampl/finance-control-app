@@ -23,11 +23,11 @@ import {
 import ReminderTable from "features/reminders/ReminderTable";
 import { summarizeReminders } from "features/reminders/reminderDates";
 
-const CARD_GRID = "grid grid-cols-2 md:grid-cols-2 min-[1340px]:grid-cols-4 gap-3 md:gap-6";
-const STAT_CARD = "card-glow overflow-hidden p-3 md:p-6 flex items-center gap-2 md:gap-4 text-ink";
-const STAT_ICON = "w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-full flex items-center justify-center";
+const CARD_GRID = "grid grid-cols-2 md:grid-cols-2 min-[1340px]:grid-cols-4 gap-3 md:gap-4";
+const STAT_CARD = "card-glow overflow-hidden p-3 md:p-4 flex items-center gap-2 md:gap-3 text-ink";
+const STAT_ICON = "w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-full flex items-center justify-center";
 const STAT_LABEL = "text-xs md:text-sm font-medium text-ink-muted";
-const STAT_VALUE = "text-base md:text-2xl font-bold truncate";
+const STAT_VALUE = "text-base md:text-xl font-bold truncate";
 const inputClass = "field w-full h-[38px] px-2";
 
 const optionsType = [
@@ -98,14 +98,14 @@ export default function Lembretes() {
     const summary = useMemo(() => summarizeReminders(reminders), [reminders]);
 
     return (
-        <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4 md:gap-6">
+        <Card className="bg-transparent text-ink shadow-none rounded-none px-0 lg:px-10 xl:px-44 w-full min-w-0 md:min-h-[calc(100vh-2rem)] flex flex-col gap-4">
             <Header />
-            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4 md:gap-6">
+            <CardBody className="w-full flex-1 p-0 flex flex-col gap-4">
                 <div className={CARD_GRID}>
                     {/* Card fixo: A pagar */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-danger/20`}>
-                            <BanknoteArrowDown className="w-4 h-4 md:w-[22px] md:h-[22px] text-danger" />
+                            <BanknoteArrowDown className="w-4 h-4 md:w-5 md:h-5 text-danger" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>A pagar</p>
@@ -115,7 +115,7 @@ export default function Lembretes() {
                     {/* Card fixo: A receber */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-success/20`}>
-                            <BanknoteArrowUp className="w-4 h-4 md:w-[22px] md:h-[22px] text-success" />
+                            <BanknoteArrowUp className="w-4 h-4 md:w-5 md:h-5 text-success" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>A receber</p>
@@ -125,7 +125,7 @@ export default function Lembretes() {
                     {/* Card fixo: Vencidos */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-danger/20`}>
-                            <RotateCcwClock className="w-4 h-4 md:w-[22px] md:h-[22px] text-danger" />
+                            <RotateCcwClock className="w-4 h-4 md:w-5 md:h-5 text-danger" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Vencidos</p>
@@ -135,7 +135,7 @@ export default function Lembretes() {
                     {/* Card fixo: Hoje / Próximos 7 dias */}
                     <div className={STAT_CARD}>
                         <div className={`${STAT_ICON} bg-ink/20`}>
-                            <CalendarDays className="w-4 h-4 md:w-[22px] md:h-[22px] text-ink" />
+                            <CalendarDays className="w-4 h-4 md:w-5 md:h-5 text-ink" />
                         </div>
                         <div className="min-w-0">
                             <p className={STAT_LABEL}>Hoje / Próximos 7 dias</p>
@@ -145,10 +145,10 @@ export default function Lembretes() {
                 </div>
 
                 {/* BLOCO DE CRIAÇÃO DE LEMBRETES */}
-                <div className="panel-glass relative z-10 w-full flex flex-col gap-4 px-4 py-3 md:px-6 md:py-4">
-                    <div className="w-full flex flex-col gap-6">
+                <div className="panel-glass relative z-10 w-full flex flex-col gap-4 px-4 py-3 md:px-5 md:py-4">
+                    <div className="w-full flex flex-col gap-4">
                         <h1 className="text-xl sm:text-2xl md:text-3xl tracking-tight leading-tight">
-                            <span className="font-medium text-ink-muted text-[24px]">Criar Novo Lembrete</span>
+                            <span className="font-medium text-ink-muted text-lg md:text-xl">Criar Novo Lembrete</span>
                         </h1>
                         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 w-full">
                             <div className="flex flex-col">
@@ -240,7 +240,7 @@ export default function Lembretes() {
                 </div>
 
                 {/* TABELA DE CONTAS */}
-                <div className="flex flex-1">
+                <div className="flex">
                     {loading ? (
                         <p className="text-ink-muted">Carregando despesas...</p>
                     ) : (

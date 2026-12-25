@@ -33,7 +33,7 @@ export default function TransactionTable({ items }) {
       </ul>
 
       <div className="hidden lg:block max-h-[290px] overflow-y-auto overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full border-collapse text-left text-sm">
           <thead className="sticky top-0 table-head text-ink-muted">
             <tr>
               <th className="w-[10%] pb-2 border-b border-line">Pagamento</th>

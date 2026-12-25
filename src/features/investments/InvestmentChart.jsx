@@ -124,7 +124,7 @@ export default function InvestmentChart({ items = [] }) {
     };
 
     return (
-        <div className="panel-glass w-full p-4 md:p-6 flex flex-col gap-6">
+        <div className="panel-glass w-full p-4 md:p-5 flex flex-col gap-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-semibold text-ink">Evolução dos investimentos</h2>
@@ -151,7 +151,7 @@ export default function InvestmentChart({ items = [] }) {
                 </div>
             </div>
 
-            <div className="relative w-full h-56 md:h-64">
+            <div className="relative w-full h-48 md:h-52">
                 <Line data={data} options={options} />
                 {!hasData && (
                     <div className="absolute inset-0 pl-14 pb-8 flex items-center justify-center pointer-events-none">

@@ -39,8 +39,8 @@ export default function Banco() {
   };
 
   return (
-    <div className="panel-glass p-4 md:p-6 flex flex-col gap-4">
-      <div className="flex justify-between gap-3 w-full md:px-6">
+    <div className="panel-glass p-4 md:p-5 flex flex-col gap-4">
+      <div className="flex justify-between gap-3 w-full md:px-2">
 
         <button
           onClick={() => navigate("/dashboard/gastos")}
@@ -63,8 +63,8 @@ export default function Banco() {
         </div>
       </div>
 
-      <CardBody className="p-0 md:p-6">
-        <section className="flex flex-col gap-6">
+      <CardBody className="p-0 md:p-4">
+        <section className="flex flex-col gap-4">
           <TransactionForm bankId={bankId}>
             <button
               type="button"
