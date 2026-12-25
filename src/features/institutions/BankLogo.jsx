@@ -7,7 +7,11 @@ export default function BankLogo({ bank, size = "md" }) {
     const [failedLogo, setFailedLogo] = useState(null);
     const logo = bank.logo ?? bankLogo(bank.id);
     const failed = logo === failedLogo;
-    const box = size === "sm" ? "w-6 h-6 rounded-md p-0.5" : "w-14 h-14 rounded-xl p-2";
+    const box = {
+        sm: "w-6 h-6 rounded-md p-0.5",
+        base: "w-9 h-9 md:w-10 md:h-10 rounded-lg p-1",
+        md: "w-14 h-14 rounded-xl p-2",
+    }[size];
 
     if (logo && !failed) {
         return (
@@ -25,9 +29,9 @@ export default function BankLogo({ bank, size = "md" }) {
 
     return (
         <span
-            className={`${box} shrink-0 bg-accent/15 text-accent font-bold flex items-center justify-center ${size === "sm" ? "text-xs" : "text-2xl"}`}
+            className={`${box} shrink-0 bg-accent/15 text-accent font-bold flex items-center justify-center ${{ sm: "text-xs", base: "text-lg", md: "text-2xl" }[size]}`}
         >
-            {bank.id === "pix" ? <QrCode size={size === "sm" ? 14 : 26} /> : bank.name?.charAt(0).toUpperCase()}
+            {bank.id === "pix" ? <QrCode size={{ sm: 14, base: 20, md: 26 }[size]} /> : bank.name?.charAt(0).toUpperCase()}
         </span>
     );
 }

@@ -8,6 +8,9 @@ import { useTransactions } from "features/expenses/useTransactions";
 import { summarize } from "features/expenses/transactionsService";
 import { useBanks } from "features/expenses/useBanks";
 import IncomeExpenseDonut from "features/expenses/IncomeExpenseDonut";
+import BankLogo from "features/institutions/BankLogo";
+import InvestmentChart from "features/investments/InvestmentChart";
+import { bankColor } from "features/institutions/institutions";
 import { Historico } from "..";
 import {
     CreditCard,
@@ -22,13 +25,14 @@ const STAT_CARD = "card-glow overflow-hidden p-3 md:p-6 flex items-center gap-2 
 const STAT_ICON = "w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-full flex items-center justify-center";
 const STAT_LABEL = "text-xs md:text-sm font-medium text-ink-muted";
 const STAT_VALUE = "text-base md:text-2xl font-bold truncate";
+const BANK_GRID = "grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 md:gap-4";
 
 const sumBy = (list, predicate) =>
     list.filter(predicate).reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
 
 export default function Painel() {
     const { transactions } = useTransactions();
-    const { bankNames } = useBanks();
+    const { banks, bankNames } = useBanks();
 
     const openTransactions = useMemo(() => transactions.filter((t) => !t.settled), [transactions]);
 
@@ -113,30 +117,43 @@ export default function Painel() {
                     </div>
                 </div>
 
-                <IncomeExpenseDonut transactions={transactions} />
+                <div className="flex flex-col gap-4 md:gap-6 md:flex-row">
+                    <InvestmentChart items={[]} />
+                    <IncomeExpenseDonut transactions={transactions} />
+                </div>
 
                 <Typography className="!text-ink-muted text-xl md:text-2xl font-bold">
                     Resumo de Gastos
                 </Typography>
 
                 {/* Cards individuais */}
-                <div className={CARD_GRID}>
-                    {Object.entries(summaryByBank).map(([bankId, values]) => (
-                        <Card key={bankId} className="p-4 md:p-6 card-glow text-ink">
-                            <Typography variant="h6" className="mb-2">
-                                {(bankNames[bankId] ?? bankId).toUpperCase()}
-                            </Typography>
-                            <Typography className="text-success">
-                                Entradas: {formatBRL(values.income)}
-                            </Typography>
-                            <Typography className="text-danger">
-                                Saídas: {formatBRL(values.expense)}
-                            </Typography>
-                            <Typography className="font-bold">
-                                Total: {formatBRL(values.total)}
-                            </Typography>
-                        </Card>
-                    ))}
+                <div className={BANK_GRID}>
+                    {Object.entries(summaryByBank).map(([bankId, values]) => {
+                        const bank = banks.find((b) => b.id === bankId) ?? { id: bankId, name: bankNames[bankId] ?? bankId };
+                        const color = bankColor(bankId);
+                        return (
+                            <div key={bankId} className="card-glow overflow-hidden p-3 md:p-4 flex items-center gap-3 text-ink">
+                                {color && (
+                                    <div
+                                        className="absolute inset-0 -z-10 pointer-events-none"
+                                        style={{ backgroundColor: color, opacity: 0.12 }}
+                                    />
+                                )}
+                                <BankLogo bank={bank} size="base" />
+                                <div className="min-w-0 flex-1">
+                                    <p className={`${STAT_LABEL} truncate`}>{bank.name}</p>
+                                    <p className={`text-base md:text-lg font-bold truncate ${values.total < 0 ? "text-danger" : "text-ink"}`}>
+                                        {formatBRL(values.total)}
+                                    </p>
+                                    <p className="text-xs truncate">
+                                        <span className="text-success">+{formatBRL(values.income)}</span>
+                                        <span className="text-ink-subtle"> · </span>
+                                        <span className="text-danger">-{formatBRL(values.expense)}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
                 <Historico />
             </CardBody>
