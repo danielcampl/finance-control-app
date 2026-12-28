@@ -163,7 +163,8 @@ export default function TransactionForm({ bankId, children }) {
             className={inputClass}
           />
         </div>
-        <div className="flex flex-col sm:flex-row gap-4">
+      </div>
+        <div className="flex flex-col sm:flex-row gap-4 justify-end">
           <button
             type="button"
             onClick={handleSave}
@@ -173,7 +174,6 @@ export default function TransactionForm({ bankId, children }) {
           </button>
           {children}
         </div>
-      </div>
     </div>
   );
 }
